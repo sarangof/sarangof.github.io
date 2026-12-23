@@ -109,9 +109,9 @@ for(const o of P){const a=o.el=document.createElement('a');a.className='t'+(o.w>
 /* mosaic: twelve narrow columns, works of many widths. Each visit starts from a different order
    and keeps the arrangement that leaves the least empty space. The network video always opens it. */
 const SEED=1+Math.random()*2147483000|0;
-function lay(){const W=mos.clientWidth,n=W>1080?12:W>720?8:6,g=W>720?22:12,gy=W>720?40:26,cw=(W-g*(n-1))/n;if(!W)return;
+function lay(){const W=mos.clientWidth,n=W>680?12:6,g=W>720?22:12,gy=W>720?40:26,cw=(W-g*(n-1))/n;if(!W)return;
  const L=P.filter(o=>!filter||o.tags.includes(filter)),few=L.length<6;
- for(const o of L){o.s=n===12?Math.min(7,o.w+(few?1:0)):n===8?(o.w>4?5:o.w>2?3:2):(o.w>4?6:3);o.wd=cw*o.s+g*(o.s-1);o.el.style.width=o.wd+'px';o.pic.style.height=o.wd/o.r+'px'}
+ for(const o of L){o.s=n===12?Math.min(7,Math.max(W<1080?3:2,o.w+(few?1:0))):(o.w>4?6:3);o.wd=cw*o.s+g*(o.s-1);o.el.style.width=o.wd+'px';o.pic.style.height=o.wd/o.r+'px'}
  for(const o of L)o.h=o.pic.offsetHeight+o.cap.offsetHeight;
  const place=q=>{const c=Array(n).fill(0),out=[];let waste=0;for(const o of q){let b=0,bs=1e9;for(let i=0;i<=n-o.s;i++){const y=Math.max(...c.slice(i,i+o.s));let hole=0;for(let j=i;j<i+o.s;j++)hole+=y-c[j];const v=y+hole/o.s*.6;if(v<bs-1){bs=v;b=i}}
    const y=Math.max(...c.slice(b,b+o.s));for(let i=b;i<b+o.s;i++){waste+=(y-c[i])**1.25;c[i]=y+o.h+gy}out.push([b*(cw+g),y])}const H=Math.max(...c);for(const y of c)waste+=(H-y)**1.15*.7;return{out,waste,H}};
