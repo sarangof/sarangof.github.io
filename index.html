@@ -1,594 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="es"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sara Arango Franco — Ruido y Señal</title>
 <meta name="description" content="Sara Arango Franco is an artist-researcher based in Medellín. Her practice, Ruido y Señal, works at the intersection of sound, urban inquiry, data, and writing. Projects include Radio Aburrá, Monumento, and El ruido y la separación.">
 <link rel="canonical" href="https://sarangof.com/">
 <meta name="author" content="Sara Arango Franco">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #ffffff;
-  --card-bg: #ffffff;
-  --text: #1C1917;
-  --muted: #78716C;
-  --line: #ffffff;
-  --accent: #B91C1C;
-  --green: #365E4C;
-  --serif: 'Newsreader', Georgia, serif;
-  --mono: 'General Sans', sans-serif;
-  --sans: 'Outfit', system-ui, sans-serif;
-}
-
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { font-size:16px; scroll-behavior:smooth; }
-body { font-family:var(--sans); font-weight:400; line-height:1.6; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
-::selection { background:var(--accent); color:#fff; }
-a { color:var(--text); text-decoration:none; }
-a:hover { color:var(--accent); }
-
-/* NAV */
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:100;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
-  padding:12px 28px;
-  display:flex; justify-content:space-between; align-items:center;
-}
-nav .name { font-family:'General Sans', sans-serif; font-weight:600; font-size:1.05rem; }
-nav .links { display:flex; gap:20px; align-items:center; }
-nav .links a {
-  font-family:var(--mono); font-size:0.65rem; text-transform:uppercase;
-  letter-spacing:0.1em; color:var(--muted);
-}
-nav .links a:hover { color:var(--text); }
-.lang-toggle {
-  background:none; border:none; font-family:var(--mono); font-size:0.65rem;
-  text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);
-  cursor:pointer; padding:2px 0; border-bottom:1px dotted var(--muted);
-}
-.lang-toggle:hover { color:var(--text); border-color:var(--text); }
-
-/* HERO */
-.hero {
-  padding:80px 28px 12px;
-  max-width:none;
-  display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 24px;
-}
-.hero h1 {
-  font-family:'General Sans', sans-serif;
-  font-size:clamp(1.8rem, 4vw, 2.8rem);
-  font-weight:600; line-height:1.05;
-  letter-spacing:-0.01em;
-}
-.hero h1 em { font-style:italic; color:var(--accent); }
-.hero .lead {
-  font-family:var(--serif); font-style:italic; font-size:1.15rem;
-  font-weight:400; color:var(--text); line-height:1.4;
-}
-.hero .loc {
-  font-family:var(--mono); font-size:0.62rem;
-  color:var(--muted); letter-spacing:0.04em;
-}
-
-/* SECTIONS */
-.sec { padding:16px 28px 24px; }
-.sep { border:none; border-top:1px solid var(--line); margin:0 28px; }
-.sec-label {
-  font-family:var(--mono); font-size:0.62rem; text-transform:uppercase;
-  letter-spacing:0.16em; color:var(--muted); margin-bottom:20px;
-}
-
-/* TAGS */
-.tag-bar { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:16px; }
-.tag-btn {
-  font-family:var(--mono); font-size:0.58rem; text-transform:uppercase;
-  letter-spacing:0.06em; background:none; border:1px solid var(--line);
-  color:var(--muted); padding:2px 10px; cursor:pointer; transition:all 0.15s;
-}
-.tag-btn:hover { border-color:var(--text); color:var(--text); }
-.tag-btn.active { background:var(--text); color:var(--bg); border-color:var(--text); }
-.t { font-family:var(--mono); font-size:0.5rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
-
-/* PROJECT GRID */
-.pgrid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
-  gap:10px;
-  grid-auto-flow:dense;
-}
-
-.pcard {
-  background:var(--card-bg);
-  padding:0;
-  cursor:pointer;
-  position:relative;
-  overflow:hidden;
-}
-
-.pcard-img {
-  width:100%; aspect-ratio:4/3;
-  background:#D4CFC8;
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--mono); font-size:0.55rem; color:var(--muted);
-  overflow:hidden;
-}
-.pcard-img img { width:100%; height:100%; object-fit:cover; }
-
-.pcard-img video { width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block; }
-.pcard.wide { grid-column:span 2; grid-row:span 2; display:flex; flex-direction:column; }
-.pcard.wide .pcard-img { flex:1; aspect-ratio:auto; position:relative; min-height:0; }
-.pcard.wide video { position:absolute; inset:0; }
-
-.pcard-body { padding:8px 10px 10px; }
-
-.pcard-body h3 {
-  font-family:'General Sans', sans-serif; font-size:0.92rem; font-weight:500;
-  line-height:1.2; letter-spacing:-0.005em;
-}
-/* Hidden by default */
-.pcard-body .pm,
-.pcard-body .pd,
-.pcard-body .tags-row,
-.pcard-body .plink { display:none; }
-
-.pcard-body .pm {
-  font-family:var(--mono); font-size:0.58rem; color:var(--muted);
-  margin-top:4px; margin-bottom:6px; letter-spacing:0.01em;
-}
-.pcard-body .pd {
-  font-size:0.78rem; line-height:1.5; color:var(--text);
-  margin-bottom:6px;
-}
-.pcard-body .tags-row { gap:6px; flex-wrap:wrap; margin-top:6px; }
-.pcard-body .plink {
-  margin-top:6px;
-  font-family:var(--mono); font-size:0.58rem; color:var(--green);
-}
-.pcard-body .plink:hover { color:var(--accent); }
-
-/* EXPANDED: show everything */
-.pcard.expanded .pcard-body .pm,
-.pcard.expanded .pcard-body .pd,
-.pcard.expanded .pcard-body .tags-row,
-.pcard.expanded .pcard-body .plink { display:flex; }
-.pcard.expanded .pcard-body .pm,
-.pcard.expanded .pcard-body .pd { display:block; }
-.pcard.expanded { grid-column: span 2; }
-
-/* English mode: hide Spanish descriptions even when expanded */
-.pcard.expanded .pcard-body .pd.lang-es { display:none; }
-body.es .pcard.expanded .pcard-body .pd.lang-en { display:none; }
-
-/* WRITING */
-.wlist { max-width:100%; }
-.witem {
-  padding:16px 0; border-bottom:1px solid var(--line);
-  display:grid; grid-template-columns:48px 1fr auto; gap:16px; align-items:baseline;
-}
-.witem:last-child { border-bottom:none; }
-.wy { font-family:var(--mono); font-size:0.68rem; color:var(--muted); }
-.witem h3 { font-family:var(--serif); font-size:1.05rem; font-weight:400; line-height:1.25; }
-.witem h3 a { text-decoration:none; }
-.witem h3 a:hover { color:var(--accent); }
-.wv { font-family:var(--mono); font-size:0.62rem; color:var(--muted); text-align:right; white-space:nowrap; }
-.wd { grid-column:2/-1; font-size:0.82rem; color:var(--muted); line-height:1.5; margin-top:-4px; }
-
-/* CV */
-.cv { max-width:100%; column-count:2; column-gap:40px; }
-.cvb {
-  display:grid; grid-template-columns:80px 1fr; gap:16px;
-  padding:12px 0; border-bottom:1px solid var(--line);
-  break-inside:avoid;
-}
-.cvb:last-child { border-bottom:none; }
-.cvp { font-family:var(--mono); font-size:0.65rem; color:var(--muted); padding-top:2px; }
-.cvb h3 { font-family:var(--sans); font-size:0.88rem; font-weight:500; line-height:1.3; }
-.cvo { font-family:var(--mono); font-size:0.72rem; color:var(--green); }
-.cvd { font-size:0.8rem; color:var(--muted); }
-.cv-section-label { break-before:avoid; break-inside:avoid; }
-
-/* ABOUT */
-.about-layout { display:grid; grid-template-columns:1fr 300px; gap:24px; align-items:start; }
-.about-text h2 {
-  font-family:'General Sans', sans-serif; font-size:clamp(1.5rem, 3vw, 2.4rem);
-  font-weight:600; line-height:1.05; letter-spacing:-0.02em; margin-bottom:14px;
-}
-.about-text h2 em {
-  font-family:var(--serif); font-style:italic; font-weight:500;
-  color:var(--text); letter-spacing:-0.01em;
-}
-.about-text p {
-  font-family:var(--serif); font-size:1.1rem; line-height:1.55;
-  margin-bottom:10px;
-}
-.about-photo {
-  width:100%;
-}
-
-/* CONTACT */
-.contact { padding:12px 28px 16px; }
-.contact h2 { font-family:var(--serif); font-size:1.5rem; font-weight:400; margin-bottom:8px; }
-.contact-links { display:flex; gap:24px; }
-.contact-links a {
-  font-family:var(--mono); font-size:0.68rem; text-transform:uppercase;
-  letter-spacing:0.06em; color:var(--muted);
-}
-.contact-links a:hover { color:var(--text); }
-
-footer {
-  padding:16px 28px; display:flex; justify-content:space-between;
-  font-family:var(--mono); font-size:0.58rem; color:var(--muted);
-  border-top:1px solid var(--line);
-}
-
-/* RESPONSIVE */
-@media (max-width:768px) {
-  .pgrid { grid-template-columns:repeat(2, 1fr); gap:8px; }
-  .pcard.expanded { grid-column: span 1; }
-  .pcard.wide { grid-row:span 1; }
-  .pcard.wide .pcard-img { flex:none; aspect-ratio:4/3; }
-  .about-layout { grid-template-columns:1fr; }
-  .witem { grid-template-columns:1fr; gap:2px; }
-  .wv { text-align:left; }
-  .cvb { grid-template-columns:1fr; gap:2px; }
-  .cv { column-count:1; }
-  nav .links { gap:10px; }
-  .hero, .sec, .contact { padding-left:16px; padding-right:16px; }
-  .sep { margin-left:16px; margin-right:16px; }
-  .hero { flex-direction:column; gap:6px; }
-}
-@media (max-width:480px) {
-  .pgrid { grid-template-columns:1fr 1fr; gap:6px; }
-  .pcard-body { padding:6px 8px 8px; }
-  .pcard-body h3 { font-size:0.78rem; }
-}
-
-/* BILINGUAL */
-.lang-es { display:none; }
-body.es .lang-en { display:none; }
-body.es .lang-es { display:block; }
-body.es .lang-es-inline { display:inline; }
-body.es .lang-en-inline { display:none; }
-body:not(.es) .lang-es-inline { display: none; }
-
-/* FIX: card descriptions stay hidden until expanded, even in Spanish mode */
-body.es .pcard-body .pd.lang-es { display:none; }
-body.es .pcard-body .pm { display:none; }
-body.es .pcard.expanded .pcard-body .pd.lang-es { display:block; }
-body.es .pcard.expanded .pcard-body .pm { display:block; }
-/* Same fix for writing descriptions */
-body.es .wd.lang-es { display:none; }
-body.es .witem .wd.lang-es { display:block; }
-</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Sara Arango Franco",
-  "alternateName": "Sara Arango-Franco",
-  "url": "https://sarangof.com",
-  "image": "https://sarangof.com/images/DSCF8500_bw.png",
-  "jobTitle": "Artist-researcher",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Ruido y Señal"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Medellín",
-    "addressCountry": "CO"
-  },
-  "alumniOf": [
-    {"@type": "CollegeOrUniversity", "name": "New York University"},
-    {"@type": "CollegeOrUniversity", "name": "Universidad EAFIT"}
-  ],
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "ORCID",
-    "value": "0009-0000-3052-6319",
-    "url": "https://orcid.org/0009-0000-3052-6319"
-  },
-  "sameAs": [
-    "https://orcid.org/0009-0000-3052-6319",
-    "https://www.linkedin.com/in/sara-arango-franco-91918910b/",
-    "https://github.com/sarangof",
-    "https://www.instagram.com/paraconsistenta/"
-  ]
-}
-</script>
-
-</head>
-<body>
+:root{color-scheme:light;--ink:#191512;--mut:#6b625a;--red:#c8202f;--blue:#2536a8;--g:clamp(16px,2.4vw,36px);--se:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+body.es .en,body:not(.es) .es{display:none}
+header{padding:20px var(--g) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 48px;align-items:end}
+nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end}
+nav a,nav button{padding:8px 0;min-height:40px}nav a:hover,nav button:hover{color:var(--red)}
+h1{font:300 clamp(3rem,8.2vw,7.6rem)/.88 var(--se);letter-spacing:-.035em}
+.who{font:400 clamp(1.05rem,1.45vw,1.35rem)/1.42 var(--se);max-width:36em;padding-bottom:.5em}
+.types{padding:clamp(28px,4vw,52px) var(--g) 24px;display:flex;flex-wrap:wrap;gap:0 .75em;align-items:baseline;font:400 clamp(1.45rem,2.7vw,2.4rem)/1.35 var(--se)}
+.types button{color:var(--mut);transition:color .2s}.types button:hover{color:var(--ink)}
+.types button[aria-pressed=true]{color:var(--red);font-style:italic}
+.types sup{font:500 .8125rem/1 'Hanken Grotesk',sans-serif;margin-left:.2em;vertical-align:super;font-style:normal}
+#still{margin-left:auto;font:500 .9rem/1 'Hanken Grotesk',sans-serif;color:var(--mut);min-height:40px}
+</style></head><body>
 <script src="js/lang.js"></script>
-
-<nav>
-  <a href="/" class="name" style="color:var(--text)">Ruido y Señal</a>
-  <div class="links">
-    <a href="#work"><span class="lang-en-inline">Work</span><span class="lang-es-inline">Trabajo</span></a>
-    <a href="#writing"><span class="lang-en-inline">Writing</span><span class="lang-es-inline">Escritos</span></a>
-    <a href="cv.html">CV</a>
-    <a href="#about"><span class="lang-en-inline">About</span><span class="lang-es-inline">Acerca</span></a>
-    <button class="lang-toggle">ES</button>
-  </div>
-</nav>
-
-<header class="hero">
-  <h1>Sara Arango Franco</h1>
-  <p class="lead lang-en">Research, art, and urban inquiry. Making invisible systems visible through data, devices, writing, and perception.</p>
-  <p class="lead lang-es">Investigación, arte e indagación urbana. Haciendo visibles los sistemas invisibles a través de datos, dispositivos, escritura y la percepción.</p>
-  <p class="loc">Medellín, Colombia</p>
+<header>
+<nav><a href="#writing"><span class="es">Escritos</span><span class="en">Writing</span></a><a href="cv.html">CV</a><a href="#about"><span class="es">Acerca</span><span class="en">About</span></a><button class="lang-toggle">ES</button></nav>
+<h1>Sara Arango Franco</h1>
+<p class="who es">Artista e investigadora en Medellín. Mi trabajo trata el conocimiento científico y el poético como una misma actividad practicada bajo distintas restricciones, e investiga la fragmentación social a través de la escritura, el collage, la ilustración y la tecnología.</p>
+<p class="who en">Artist and researcher in Medellín. My work treats scientific and poetic knowledge as the same activity practiced under different constraints, and investigates social fragmentation through writing, collage, illustration, and technology.</p>
 </header>
+<div class="types" id="work" role="group"></div>
+<style>
+#mos{position:relative;margin:0 var(--g)}
+.t{position:absolute;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.t.off{opacity:0;pointer-events:none}
+.pic{position:relative;overflow:hidden;background:#eee}
+.pic canvas,.pic video,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cap{padding:10px 0 0}
+.cap small{display:block;font-size:.8125rem;line-height:1.35;color:var(--mut)}
+.cap strong{display:block;font:400 1.4rem/1.12 var(--se);margin-top:3px;letter-spacing:-.01em;text-wrap:balance}
+.cap p{font-size:.9375rem;line-height:1.42;margin-top:5px;max-width:52ch}
+.t.w2 .cap strong{font-size:clamp(1.6rem,2.6vw,2.5rem);line-height:1.04}
+.t.w2 .cap p{font-size:1.0625rem}
+.t.w0 .cap strong{font-size:1.15rem}.t.w0 .cap p{display:none}
+.t:hover strong{color:var(--red)}
+@media(max-width:720px){header{grid-template-columns:minmax(0,1fr)}nav{justify-content:flex-start}.t:not(.w2) .cap p{display:none}.t:not(.w2) .cap strong{font-size:1.15rem}#still{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main><div id="mos"></div><noscript><p style="padding:0 24px"><a href="projects/radio-aburra.html">Radio Aburrá</a> · <a href="projects/edgelands-network.html">Edgelands Network</a> · <a href="projects/collage.html">Collage</a> · <a href="projects/data-collage.html">Data collage</a> · <a href="projects/monumento.html">Monumento</a></p></noscript><div hidden></div>
+<style>
+#writing{padding:clamp(56px,8vw,110px) var(--g) clamp(48px,6vw,90px)}
+h2{font:300 clamp(2.2rem,5vw,4.2rem)/.95 var(--se);letter-spacing:-.025em;margin-bottom:.6em}
+#writing li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 40px;padding:14px 0;align-items:baseline}
+#writing ul{padding:0;list-style:none}
+#writing b{font:400 clamp(1.25rem,2.2vw,1.85rem)/1.15 var(--se)}#writing a:hover b{color:var(--red)}
+#writing li>span{color:var(--mut)}
+#about{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
+#about img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block;min-height:360px}
+#about div{padding:clamp(28px,4vw,60px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+#about h2{margin:0}#about p{font:400 1.15rem/1.45 var(--se)}
+#about ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}#about li a{border-bottom:1px solid}
+@media(max-width:820px){#about,#writing li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="writing"><h2><span class="es">Escritos</span><span class="en">Writing</span></h2><ul>
+<li><a href="projects/radio-aburra.html#paper"><b>A birdsong tuning device as a performative antidote to fragmentation</b></a><span>The Global Composition, 2026</span></li>
+<li><a href="projects/edgelands-network.html#text"><b>Networks and Imagination</b></a><span><i class="es">Periódico de Edgelands, 2026</i><i class="en">Edgelands newspaper, 2026</i></span></li>
+<li><a href="https://edgelands.institute/institute/networks-future.html"><b>Networks and The Future</b></a><span>Edgelands Institute, 2026</span></li>
+<li><a href="projects/el-ruido-y-la-separacion.html"><b>El ruido y la separación</b></a><span>Edgelands Institute, 2024</span></li>
+<li><a href="https://sarangof.substack.com"><b>Substack</b></a><span><i class="es">Otros textos</i><i class="en">Other writing</i></span></li></ul></section>
+<section id="about"><img src="images/home/sara.jpg" alt="Sara Arango Franco sentada junto a una lámpara y un cuadro que dice I'm not a robot"><div>
+<h2>Ruido y Señal</h2>
+<p class="es">Ingeniera matemática (EAFIT) y científica de datos urbanos (NYU). Trabaja hacia un libro que usa el ruido como lente para el territorio, los algoritmos, el duelo, la extorsión, el canto de los pájaros y los comunes.</p>
+<p class="en">Mathematical engineer (EAFIT) and urban data scientist (NYU). She is working toward a book that uses noise as a lens for territory, algorithms, grief, extortion, birdsong, and the commons.</p>
+<ul><li><a href="mailto:sarangofc@gmail.com">sarangofc@gmail.com</a></li><li><a href="https://www.instagram.com/paraconsistenta/">Instagram</a></li><li><a href="https://github.com/sarangof">GitHub</a></li><li><a href="https://www.linkedin.com/in/sara-arango-franco-91918910b/">LinkedIn</a></li></ul></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),S='projects/',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={art:['arte','art'],writing:['escritura','writing'],sound:['sonido','sound'],data:['datos','data'],research:['investigación','research'],civic:['cívico','civic'],cities:['ciudades','cities'],policy:['política pública','policy']};
+// key, page, columns, picture ratio, pictures, how it changes, types, date es/en, title es/en, line es/en
+const P=[
+['net','edgelands-network',7,1.217,0,'','civic data art',['2024–2026','2024–2026'],['Visualización de la red Edgelands','Edgelands Network Visualization'],['Una red que se mueve con las manos. Cada nodo es una persona de la comunidad.','A network moved with the hands. Each node is a person in the community.']],
+['radio','radio-aburra',3,0.78,3,'wave','art sound research',['2024, en curso','2024, ongoing'],['Radio Aburrá','Radio Aburrá'],['Un dispositivo que atenúa el ruido de la ciudad y amplifica el canto de los pájaros.','A device that attenuates city noise and amplifies birdsong.']],
+['collage','collage',4,0.78,5,'tear','art',['2020, en curso','2020, ongoing'],['Collage','Collage'],['Juntar lo irreconciliable, hacer paces con lo inverosímil.','Joining what cannot naturally cohere.']],
+['data','data-collage',3,1,5,'pixel','art data',['2020, en curso','2020, ongoing'],['Collage con datos','Data collage'],['Imágenes procesadas como matrices. El computador opera sobre ellas como la memoria sobre la experiencia.','Images processed as matrices. The computer works on them as memory works on experience.']],
+['mon','monumento',2,0.98,3,'draw','art writing sound',['2025, en curso','2025, ongoing'],['Monumento','Monumento'],['Nueve días de escritura ininterrumpida en verso.','Nine days of uninterrupted writing in verse.']],
+['ruido','el-ruido-y-la-separacion',5,1.36,2,'part','writing sound',['2024','2024'],['El ruido y la separación','El ruido y la separación'],['Ensayo sobre el ruido como patología social.','An essay on noise as social pathology.']],
+['foto','photography',6,1.5,4,'light','art',['2012, en curso','2012, ongoing'],['Fotografía','Photography'],['Fotografía análoga como práctica de atención.','Analog photography as a practice of attention.']],
+['virg','virgenes-del-metro',3,1.2,2,'fold','data art civic cities',['2024','2024'],['Las Vírgenes del Metro','Las Vírgenes del Metro'],['Mapa interactivo de las obras marianas del Metro de Medellín.','An interactive map of the Marian artworks of the Medellín Metro.']],
+['symp','sympoietic',5,1.36,3,'grow','art research',['2025','2025'],['Organismo de arte simpoiético','Sympoietic art organism'],['Diez artistas. Cada pieza nueva cita a las que ya existen.','Ten artists. Each new piece cites the ones that already exist.']],
+['muerte','collage-about-death',2,1.33,2,'light','art research',['2025','2025'],['Un collage sobre la muerte','A collage about death'],['','']],
+['matza','matza-edgelands',4,1.5,3,'tear','art research',['2022','2022'],['MATZA × Edgelands','MATZA × Edgelands'],['Residencia con once artistas de Colombia, Kenia y Suiza.','A residency with eleven artists from Colombia, Kenya and Switzerland.']],
+['shape','shape-compactness',2,0.9,1,'','research data cities policy',['2018','2018'],['Compacidad de huellas urbanas','Shape compactness of urban footprints'],['','']],
+['drop','dropping-the-pin',4,1.33,1,'','data civic cities',['2023','2023'],['Dropping the Pin: cámaras de vigilancia en Ginebra','Dropping the Pin on Surveillance'],['Un mapa colaborativo de 423 cámaras.','A collaborative map of 423 cameras.']],
+['rep','edgelands-reports',3,1.5,2,'light','research data civic policy cities',['2021–2026','2021–2026'],['Edgelands: informes e investigación','Edgelands: reports and research'],['','']],
+['civic','civic-practice',2,1.5,1,'','civic policy cities',['',''],['Práctica cívica','Civic practice'],['','']],
+['uri','urban-regularity-index',5,1.9,1,'','research data cities policy',['2024–2026','2024–2026'],['Índice de regularidad urbana','Urban regularity index'],['','']],
+['nyu','nyu-litmus',2,1.3,1,'','research data policy cities',['2017–2022','2017–2022'],['NYU Marron / Litmus','NYU Marron / Litmus'],['','']]
+].map(([k,u,w,r,n,fx,tags,d,t,p])=>({k,u,w,r,n,fx,tags:tags.split(' '),d,t,p,at:0}));
+let es=true,filter='',moving=!still,busy=0;
+const mos=$('mos');
+for(const o of P){const a=o.el=document.createElement('a');a.className='t'+(o.w>4?' w2':o.w<3?' w0':'');a.href=S+o.u+'.html';
+ a.innerHTML=`<div class="pic">${o.k==='net'?`<video src="videos/edgelands-network-loop.mp4" poster="images/home/net.jpg" ${still?'':'autoplay'} muted loop playsinline></video>`:`<img src="images/home/${o.k}0.jpg" alt=""><canvas hidden></canvas>`}</div><div class="cap"></div>`;
+ o.pic=a.firstChild;o.cap=a.lastChild;o.cv=a.querySelector('canvas');mos.append(a);a.addEventListener('pointerenter',()=>go(o))}
 
-<hr class="sep">
+/* mosaic: twelve narrow columns, works of many widths. Each visit starts from a different order
+   and keeps the arrangement that leaves the least empty space. The network video always opens it. */
+const SEED=1+Math.random()*2147483000|0;
+function lay(){const W=mos.clientWidth,n=W>1080?12:W>720?8:6,g=W>720?22:12,gy=W>720?40:26,cw=(W-g*(n-1))/n;if(!W)return;
+ const L=P.filter(o=>!filter||o.tags.includes(filter)),few=L.length<6;
+ for(const o of L){o.s=n===12?Math.min(7,o.w+(few?1:0)):n===8?(o.w>4?5:o.w>2?3:2):(o.w>4?6:3);o.wd=cw*o.s+g*(o.s-1);o.el.style.width=o.wd+'px';o.pic.style.height=o.wd/o.r+'px'}
+ for(const o of L)o.h=o.pic.offsetHeight+o.cap.offsetHeight;
+ const place=q=>{const c=Array(n).fill(0),out=[];let waste=0;for(const o of q){let b=0,bs=1e9;for(let i=0;i<=n-o.s;i++){const y=Math.max(...c.slice(i,i+o.s));let hole=0;for(let j=i;j<i+o.s;j++)hole+=y-c[j];const v=y+hole/o.s*.6;if(v<bs-1){bs=v;b=i}}
+   const y=Math.max(...c.slice(b,b+o.s));for(let i=b;i<b+o.s;i++){waste+=(y-c[i])**1.25;c[i]=y+o.h+gy}out.push([b*(cw+g),y])}const H=Math.max(...c);for(const y of c)waste+=(H-y)**1.15*.7;return{out,waste,H}};
+ let seed=SEED;const R=()=>(seed=seed*16807%2147483647)/2147483647;R();
+ let best=null,b={waste:1/0};
+ for(let v=0;v<6;v++){let q=L.map((o,i)=>[o,o.k==='net'?-9:i+R()*9]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]),p=place(q);const f=q[0]?.k==='net'?1:0;
+  for(let z=0;z<700&&q.length>f+1;z++){const m=q.slice(),i=f+(R()*(m.length-f)|0),j=f+(R()*(m.length-f)|0);[m[i],m[j]]=[m[j],m[i]];const t=place(m);if(t.waste<p.waste){p=t;q=m}}
+  if(p.waste<b.waste){b=p;best=q}}
+ best.forEach((o,i)=>{o.el.style.transform=`translate(${b.out[i][0]}px,${b.out[i][1]}px)`;o.el.classList.remove('off');o.el.tabIndex=0});
+ for(const o of P)if(!L.includes(o)){o.el.classList.add('off');o.el.tabIndex=-1}
+ mos.style.height=b.H+'px'}
 
-<section class="sec" id="work">
-  <div class="sec-label"><span class="lang-en-inline">Selected work</span><span class="lang-es-inline">Trabajo seleccionado</span></div>
+/* one picture turns into another, each work in its own way */
+const cache={},load=s=>cache[s]??=new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
+const ez=t=>t*t*(3-2*t),cl=t=>Math.min(1,Math.max(0,t)),rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const FX={
+ // torn paper
+ tear(A,B,r){const n=6,cut=[...Array(n+1)].map((_,i)=>[...Array(15)].map(()=>i%n?(i/n+(r()-.5)*.09):i/n)),d=[...Array(n)].map(()=>[r()-.5,r()*.35]);
+  return(c,w,h,t)=>{c.drawImage(B,0,0,w,h);for(let i=0;i<n;i++){const u=ez(cl((t-d[i][1])/.62));if(u>=1)continue;c.save();c.translate((i%2?1:-1)*u*w*1.15,u*h*d[i][0]*.5);c.rotate(d[i][0]*u*.5);
+   const e=o=>{c.beginPath();cut[i].forEach((y,j)=>c.lineTo(j/14*w,y*h-(i?o:0)));[...cut[i+1]].reverse().forEach((y,j)=>c.lineTo(w-j/14*w,y*h+(i<n-1?o:0)));c.closePath()};
+   if(u>0){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;c.fillStyle='#fbf8f1';e(h*.008);c.fill();c.shadowColor='transparent'}e(0);c.clip();c.drawImage(A,0,0,w,h);c.restore()}}},
+ // double exposure
+ light(A,B){return(c,w,h,t)=>{const s=Math.sin(t*Math.PI);c.drawImage(A,0,0,w,h);c.globalAlpha=ez(t);c.drawImage(B,0,0,w,h);c.globalCompositeOperation='screen';c.globalAlpha=s*.75;c.drawImage(t<.5?B:A,-w*.02*s,-h*.02*s,w*(1+.04*s),h*(1+.04*s));c.globalAlpha=1;c.globalCompositeOperation='source-over'}},
+ // sound wave
+ wave(A,B){return(c,w,h,t)=>{const s=Math.sin(t*Math.PI),k=2;for(let y=0;y<h;y+=k){const v=y/h,u=cl((t*1.6-.3)+Math.sin(v*22+t*9)*.28),x=(Math.sin(v*34+t*16)+Math.sin(v*11-t*7))*w*.045*s,I=u>.5?B:A,q=I.height/h;c.drawImage(I,0,y*q,I.width,k*q,0,y,w,k+1);c.drawImage(I,0,y*q,I.width,k*q,x,y,w,k+1)}}},
+ // folded poster
+ fold(A,B){const n=4;return(c,w,h,t)=>{const p=w/n;for(let i=0;i<n;i++){const u=cl(t*1.7-i*.23),I=u<.5?A:B,s=Math.abs(Math.cos(ez(u)*Math.PI)),q=I.width/n;c.fillStyle='#e9e4da';c.fillRect(i*p,0,p+1,h);c.drawImage(I,i*q,0,q,I.height,i*p+p*(1-s)/2,0,p*s+.5,h);c.fillStyle=`rgba(20,15,10,${(1-s)*.45})`;c.fillRect(i*p+p*(1-s)/2,0,p*s,h)}}},
+ // seeds that grow
+ grow(A,B,r){const q=[...Array(34)].map(()=>[r(),r(),r()*.45,.5+r()*.6]);return(c,w,h,t)=>{c.drawImage(A,0,0,w,h);if(t>=1){c.drawImage(B,0,0,w,h);return}c.save();c.beginPath();for(const[x,y,d,z]of q){const u=ez(cl((t-d)/.55)),R=u*z*w*.34;if(!u)continue;c.moveTo(x*w+R,y*h);for(let a=0;a<=6.3;a+=.21){const m=R*(1+.13*Math.sin(a*5+x*20));c.lineTo(x*w+Math.cos(a)*m,y*h+Math.sin(a)*m)}}c.clip();c.drawImage(B,0,0,w,h);c.restore();if(t>.85){c.globalAlpha=(t-.85)/.15;c.drawImage(B,0,0,w,h);c.globalAlpha=1}}},
+ // drawn by hand
+ draw(A,B,r){const m=document.createElement('canvas'),x=m.getContext('2d'),pt=[];for(let i=0;i<=16;i++)pt.push([i%2?1.05:-.05,(i+r()*.5)/16]);return(c,w,h,t)=>{c.drawImage(A,0,0,w,h);if(t<=0)return;m.width=w;m.height=h;x.lineWidth=h*.13;x.lineCap=x.lineJoin='round';const u=ez(t)*16,f=Math.floor(u);x.beginPath();x.moveTo(pt[0][0]*w,pt[0][1]*h);for(let i=1;i<=Math.min(16,f+1);i++){const a=pt[i-1],b=pt[i],s=i<=f?1:u-f;x.lineTo((a[0]+(b[0]-a[0])*s)*w,(a[1]+(b[1]-a[1])*s)*h)}x.stroke();x.globalCompositeOperation='source-in';x.drawImage(B,0,0,w,h);x.globalCompositeOperation='source-over';c.drawImage(m,0,0);if(t>.92){c.globalAlpha=(t-.92)/.08;c.drawImage(B,0,0,w,h);c.globalAlpha=1}}},
+ // separation
+ part(A,B){return(c,w,h,t)=>{c.drawImage(B,0,0,w,h);const u=ez(t);for(const s of[-1,1]){c.save();c.translate(s*u*w*.75,s*u*h*.12);c.rotate(s*u*.1);c.beginPath();const y=j=>.5+.09*Math.sin(j*1.9)+.03*Math.sin(j*5.3);if(s<0){c.moveTo(0,0);for(let j=0;j<=20;j++)c.lineTo(y(j)*w,j/20*h);c.lineTo(0,h)}else{c.moveTo(w,0);for(let j=0;j<=20;j++)c.lineTo(y(j)*w,j/20*h);c.lineTo(w,h)}c.closePath();c.clip();c.drawImage(A,0,0,w,h);c.restore()}}},
+ // the pixels of one picture build the next
+ pixel(A,B){const W=110,H=110,N=W*H,g=I=>{const k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d');x.drawImage(I,0,0,W,H);return new Uint32Array(x.getImageData(0,0,W,H).data.buffer)},a=g(A),b=g(B),
+  ord=p=>{const l=Float32Array.from(p,c=>(c&255)*.3+(c>>8&255)*.59+(c>>16&255)*.11),o=[...Array(N).keys()].sort((i,j)=>l[i]-l[j]),z=N/40|0,q=[];for(let i=0;i<N;i+=z)q.push(...o.slice(i,i+z).sort((i,j)=>i%W-j%W||i-j));return q},oa=ord(a),ob=ord(b),K=5,k=document.createElement('canvas');k.width=W*K;k.height=H*K;const x=k.getContext('2d'),d=x.createImageData(W*K,H*K),px=new Uint32Array(d.data.buffer);
+  return(c,w,h,t)=>{const m=cl((t-.06)/.66);px.fill(0xffffffff);for(let n=0;n<N;n++){const i=oa[n],j=ob[n],u=ez(cl(m*1.4-(i%W)/W*.4)),X=Math.round((i%W+(j%W-i%W)*u)*K),Y=Math.round(((i/W|0)+((j/W|0)-(i/W|0))*u)*K);for(let v=0;v<K;v++){const s=(Y+v)*W*K+X;px.fill(a[i],s,s+K)}}x.putImageData(d,0,0);c.imageSmoothingEnabled=false;c.drawImage(k,0,0,w,h);c.imageSmoothingEnabled=true;const f=t<.06?1-t/.06:0;if(f){c.globalAlpha=f;c.drawImage(A,0,0,w,h)}if(t>.8){c.globalAlpha=(t-.8)/.2;c.drawImage(B,0,0,w,h)}c.globalAlpha=1}}
+};
+async function go(o){if(still||!o.fx||o.on||busy>2)return;o.on=1;busy++;try{const n=(o.at+1)%o.n,[A,B]=await Promise.all([load(`images/home/${o.k}${o.at}.jpg`),load(`images/home/${o.k}${n}.jpg`)]);
+ const q=Math.min(devicePixelRatio,1.5),w=o.cv.width=Math.round(o.pic.clientWidth*q),h=o.cv.height=Math.round(o.pic.clientHeight*q),c=o.cv.getContext('2d'),f=FX[o.fx](A,B,rnd(1+Math.random()*1e6|0)),D=o.fx==='pixel'?5200:o.fx==='draw'?3600:2700;
+ f(c,w,h,0);o.cv.hidden=false;await new Promise(r=>{const s=performance.now();(function k(z){const t=cl((z-s)/D);c.clearRect(0,0,w,h);f(c,w,h,t);t<1?requestAnimationFrame(k):r()})(s)});
+ const im=o.pic.querySelector('img');im.src=`images/home/${o.k}${n}.jpg`;await im.decode().catch(()=>{});o.cv.hidden=true;o.at=n}finally{busy--;o.on=0;o.last=performance.now()}}
+const seen=new Set,io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.6});P.forEach(o=>io.observe(o.el));
+setInterval(()=>{if(!moving||busy||document.hidden)return;const q=P.filter(o=>o.fx&&!o.on&&seen.has(o.el)&&!o.el.classList.contains('off')).sort((a,b)=>(a.last||0)-(b.last||0));if(q[0])go(q[0])},1500);
 
-  <div class="tag-bar">
-    <button class="tag-btn active" data-filter="all"><span class="lang-en-inline">All</span><span class="lang-es-inline">Todo</span></button>
-    <button class="tag-btn" data-filter="art"><span class="lang-en-inline">Art</span><span class="lang-es-inline">Arte</span></button>
-    <button class="tag-btn" data-filter="research"><span class="lang-en-inline">Research</span><span class="lang-es-inline">Investigación</span></button>
-    <button class="tag-btn" data-filter="data"><span class="lang-en-inline">Data</span><span class="lang-es-inline">Datos</span></button>
-    <button class="tag-btn" data-filter="civic"><span class="lang-en-inline">Civic</span><span class="lang-es-inline">Cívico</span></button>
-    <button class="tag-btn" data-filter="sound"><span class="lang-en-inline">Sound</span><span class="lang-es-inline">Sonido</span></button>
-    <button class="tag-btn" data-filter="writing"><span class="lang-en-inline">Writing</span><span class="lang-es-inline">Escritura</span></button>
-    <button class="tag-btn" data-filter="cities"><span class="lang-en-inline">Cities</span><span class="lang-es-inline">Ciudades</span></button>
-    <button class="tag-btn" data-filter="policy"><span class="lang-en-inline">Policy</span><span class="lang-es-inline">Política pública</span></button>
-  </div>
-
-  <div class="pgrid">
-
-<a href="projects/radio-aburra.html" class="pcard" data-tags="art research sound" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/box-2.cut.png" alt="Radio Aburrá" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>Radio Aburrá</h3>
-  </div>
-</a>
-
-<a href="projects/edgelands-network.html" class="pcard wide" data-tags="civic data art" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><video src="videos/edgelands-network-loop.mp4" poster="images/edgelands-network/loop-poster.jpg" autoplay muted loop playsinline aria-label="Edgelands Network"></video></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Edgelands Network Visualization</span><span class="lang-es-inline">Visualización de la red Edgelands</span></h3>
-  </div>
-</a>
-
-<a href="projects/el-ruido-y-la-separacion.html" class="pcard" data-tags="writing sound" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/ruidoysep.jpg" alt="El ruido y la separación" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>El ruido y la separación</h3>
-  </div>
-</a>
-
-<a href="projects/monumento.html" class="pcard" data-tags="art writing sound" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/monumento.png" alt="Monumento" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>Monumento</h3>
-  </div>
-</a>
-
-<a href="projects/collage.html" class="pcard" data-tags="art" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/collage/taller1.png" alt="Collage" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>Collage</h3>
-  </div>
-</a>
-
-<a href="projects/data-collage.html" class="pcard" data-tags="art data" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/data_collage/data_collage.png" alt="Data collage" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Data collage</span><span class="lang-es-inline">Collage con datos</span></h3>
-  </div>
-</a>
-
-<a href="projects/photography.html" class="pcard" data-tags="art" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/000119500009.png" alt="Photography" style="width:100%;height:100%;object-fit:cover;"></div>
-  
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Photography</span><span class="lang-es-inline">Fotografía</span></h3>
-  </div>
-</a>
-
-
-<a href="projects/sympoietic.html" class="pcard" data-tags="art research" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/sympoietic/7841CB72-9DB8-41BA-8595-5232ED1D6C4E.png" alt="Sympoietic art organism" style="width:100%;height:100%;object-fit:cover;"></div>
-  
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Sympoietic art organism</span><span class="lang-es-inline">Organismo de arte simpoiético</span></h3>
-  </div>
-</a>
-
-
-<a href="projects/collage-about-death.html" class="pcard" data-tags="art research" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/IMG_1476.PNG" alt="A collage about death" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">A collage about death</span><span class="lang-es-inline">Un collage sobre la muerte</span></h3>
-  </div>
-</a>
-
-<a href="projects/matza-edgelands.html" class="pcard" data-tags="art research" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/matzaedgelands.jpg" alt="MATZA × Edgelands" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>MATZA × Edgelands</h3>
-  </div>
-</a>
-
-<!-- ========== RESEARCH / CIVIC / POLICY CARDS ========== -->
-
-<a href="projects/edgelands-reports.html" class="pcard" data-tags="research data civic policy cities" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/img342.png" alt="Edgelands — Reports & Research" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Edgelands — Reports & Research</span><span class="lang-es-inline">Edgelands — Informes e investigación</span></h3>
-  </div>
-</a>
-
-<a href="projects/dropping-the-pin.html" class="pcard" data-tags="data civic cities" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/dropping.png" alt="Dropping the pin on surveillance" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Dropping the Pin on Surveillance</span><span class="lang-es-inline">Dropping the Pin: cámaras de vigilancia en Ginebra</span></h3>
-  </div>
-</a>
-
-<a href="projects/virgenes-del-metro.html" class="pcard" data-tags="data art civic cities" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/virgins.png" alt="Las Vírgenes del Metro" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>Las Vírgenes del Metro</h3>
-  </div>
-</a>
-
-<a href="projects/civic-practice.html" class="pcard" data-tags="civic policy cities" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/ldc_pablo.png" alt="Lunes de Ciudad" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Civic practice</span><span class="lang-es-inline">Práctica cívica</span></h3>
-  </div>
-</a>
-
-<a href="projects/shape-compactness.html" class="pcard" data-tags="research data cities policy" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/compactness.jpg" alt="Shape Compactness of Urban Footprints" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Shape Compactness of Urban Footprints</span><span class="lang-es-inline">Compacidad de huellas urbanas</span></h3>
-  </div>
-</a>
-
-<a href="projects/urban-regularity-index.html" class="pcard" data-tags="research data cities policy" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/uri.jpeg" alt="Urban Regularity Index" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3><span class="lang-en-inline">Urban Regularity Index</span><span class="lang-es-inline">Índice de regularidad urbana</span></h3>
-  </div>
-</a>
-
-<a href="projects/nyu-litmus.html" class="pcard" data-tags="research data policy cities" style="text-decoration:none;color:inherit;">
-  <div class="pcard-img"><img src="images/nyu/nyu_cover.png" alt="NYU Marron / Litmus" style="width:100%;height:100%;object-fit:cover;"></div>
-  <div class="pcard-body">
-    <h3>NYU Marron / Litmus</h3>
-  </div>
-</a>
-
-  </div>
-</section>
-
-<hr class="sep">
-
-<section class="sec" id="writing">
-  <div class="sec-label"><span class="lang-en-inline">Writing</span><span class="lang-es-inline">Escritos</span></div>
-  <div class="wlist">
-    <div class="witem">
-      <span class="wy">2026</span>
-      <h3><a href="projects/radio-aburra.html#paper">A birdsong tuning device as a performative antidote to fragmentation</a></h3>
-      <span class="wv">The Global Composition 2026</span>
-      <p class="wd lang-en">Conference paper on Radio Aburrá, noise and the sonic commons.</p>
-      <p class="wd lang-es">Ponencia sobre Radio Aburrá, el ruido y los comunes sonoros. En inglés.</p>
-    </div>
-    <div class="witem">
-      <span class="wy">2026</span>
-      <h3><a href="projects/edgelands-network.html#text">Networks and Imagination</a></h3>
-      <span class="wv"><span class="lang-en-inline">Edgelands newspaper</span><span class="lang-es-inline">Periódico de Edgelands</span></span>
-      <p class="wd lang-en">On networks as fabric, and what they threaten.</p>
-      <p class="wd lang-es">Sobre las redes como tejido, y lo que amenazan.</p>
-    </div>
-    <div class="witem">
-      <span class="wy">2026</span>
-      <h3><a href="https://edgelands.institute/institute/networks-future.html" target="_blank">Networks and The Future ↗</a></h3>
-      <span class="wv">Edgelands Institute</span>
-      <p class="wd lang-en">On representing a community as a network while the institute that held it closes.</p>
-      <p class="wd lang-es">Sobre representar una comunidad como red mientras cierra el instituto que la sostenía. En inglés.</p>
-    </div>
-    <div class="witem">
-      <span class="wy">2024</span>
-      <h3><a href="projects/el-ruido-y-la-separacion.html">El ruido y la separación</a></h3>
-      <span class="wv">Edgelands Institute</span>
-      <p class="wd lang-en">Essay on noise as social pathology.</p>
-      <p class="wd lang-es">Ensayo sobre el ruido como patología social.</p>
-    </div>
-    <div class="witem">
-      <span class="wy">—</span>
-      <h3><a href="https://sarangof.substack.com" target="_blank">Substack ↗</a></h3>
-      <span class="wv">sarangof.substack.com</span>
-      <p class="wd lang-en">Other writing.</p>
-      <p class="wd lang-es">Otros textos.</p>
-    </div>
-  </div>
-</section>
-
-<hr class="sep">
-
-<section class="sec" id="about">
-  <div class="sec-label"><span class="lang-en-inline">About</span><span class="lang-es-inline">Acerca</span></div>
-  <div class="about-layout">
-    <div class="about-text">
-      <h2 class="lang-en">Work that moves between noise and signal</h2>
-      <h2 class="lang-es">Trabajo que se mueve entre ruido y señal</h2>
-      <p class="lang-en">Sara Arango Franco is an artist-researcher based in Medellín, Colombia. Her work makes invisible urban systems visible, through data, devices, writing, and perception. Trained as a mathematical engineer (EAFIT) and urban data scientist (NYU), she has worked with the World Bank, the World Resources Institute, and the Edgelands Institute, and participated in the Complex Systems Summer School at the Santa Fe Institute.</p>
-      <p class="lang-es">Sara Arango Franco es una artista-investigadora basada en Medellín, Colombia. Su trabajo hace visibles los sistemas urbanos invisibles, a través de datos, dispositivos, escritura y percepción. Ingeniera matemática (EAFIT) y científica de datos urbanos (NYU), ha trabajado con el Banco Mundial, el World Resources Institute y el Instituto Edgelands, y participó en la Complex Systems Summer School del Santa Fe Institute.</p>
-      <p class="lang-en">Her practice, <strong>Ruido y Señal</strong>, threads through Radio Aburrá, Monumento, a forthcoming Routledge chapter on the algorithm as spiritual force, and fourteen years of civic engagement. She is working toward a book that uses noise as a lens for territory, algorithms, grief, extortion, birdsong, and the commons.</p>
-      <p class="lang-es">Su práctica, <strong>Ruido y Señal</strong>, atraviesa Radio Aburrá, Monumento, un capítulo en Routledge sobre el algoritmo como fuerza espiritual, y catorce años de participación ciudadana. Trabaja en un libro que usa el ruido como lente para el territorio, los algoritmos, el duelo, la extorsión, el canto de los pájaros y los comunes.</p>
-      <h2 class="lang-en" style="margin-top:20px;">Let's talk</h2>
-      <h2 class="lang-es" style="margin-top:20px;">Hablemos</h2>
-      <div class="contact-links" style="margin-top:8px;">
-        <a href="mailto:sarangofc@gmail.com">Email</a>
-        <a href="https://www.instagram.com/paraconsistenta/" target="_blank">Instagram</a>
-        <a href="https://github.com/sarangof" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/sara-arango-franco-91918910b/" target="_blank">LinkedIn</a>
-      </div>
-    </div>
-    <div class="about-photo"><img src="images/DSCF8500_bw.png" alt="Sara Arango Franco" style="width:100%;max-height:300px;object-fit:contain;"></div>
-  </div>
-</section>
-
-<footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
-
-<script>
-// Non-exclusive tag filtering: click tags to toggle, multiple can be active
-const allBtn = document.querySelector('.tag-btn[data-filter="all"]');
-const tagBtns = document.querySelectorAll('.tag-btn:not([data-filter="all"])');
-const cards = document.querySelectorAll('.pcard');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.pcard video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-
-function updateFilter() {
-  const active = [...tagBtns].filter(b => b.classList.contains('active'));
-  if (active.length === 0) {
-    allBtn.classList.add('active');
-    cards.forEach(c => c.style.display = '');
-  } else {
-    allBtn.classList.remove('active');
-    const filters = active.map(b => b.dataset.filter);
-    cards.forEach(c => {
-      const tags = c.dataset.tags;
-      const match = filters.every(f => tags.includes(f));
-      c.style.display = match ? '' : 'none';
-    });
-  }
-}
-
-allBtn.addEventListener('click', () => {
-  tagBtns.forEach(b => b.classList.remove('active'));
-  allBtn.classList.add('active');
-  cards.forEach(c => c.style.display = '');
-});
-
-tagBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    btn.classList.toggle('active');
-    updateFilter();
-  });
-});
-
-// Smooth scroll
-document.querySelectorAll('nav a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior:'smooth' });
-  });
-});
-</script>
-
+function types(){const c=k=>P.filter(o=>!k||o.tags.includes(k)).length;$('work').innerHTML=[['',['todo','everything']],...Object.entries(T)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${filter===k}">${v[es?0:1]}<sup>${c(k)}</sup></button>`).join('')+(still?'':`<button id="still">${moving?(es?'Pausar imágenes':'Pause pictures'):(es?'Mover imágenes':'Move pictures')}</button>`);
+ for(const b of $('work').querySelectorAll('[data-k]'))b.onclick=()=>{filter=filter===b.dataset.k?'':b.dataset.k;types();lay()};
+ if(!still)$('still').onclick=()=>{moving=!moving;const v=document.querySelector('video');moving?v.play():v.pause();types()}}
+function lang(){es=document.body.classList.contains('es');const i=es?0:1;
+ for(const o of P){o.cap.innerHTML=`<small>${[o.d[i],o.tags.map(k=>T[k][i]).slice(0,3).join(', ')].filter(Boolean).join(' · ')}</small><strong>${o.t[i]}</strong>${o.p[i]?`<p>${o.p[i]}</p>`:''}`}types();lay()}
+// js/lang.js decides the language and handles the button; this follows it
+lang();new MutationObserver(()=>{if(document.body.classList.contains('es')!==es)lang()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+let W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;lay()}});document.fonts?.ready.then(lay);
+}</script></body></html>
