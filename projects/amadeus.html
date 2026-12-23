@@ -94,23 +94,23 @@ body:not(.es) .lang-es-inline { display:none; }
 @media (max-width:768px) { .net-grid { grid-template-columns:1fr !important; } .net-grid img { max-width:100% !important; } }
 
 
-.am-head { padding:72px 28px 32px; display:grid; grid-template-rows:auto auto 1fr; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 40px; align-items:start; }
-.am-head .back, .am-head .proj-meta { grid-column:1; } .am-head h1 { grid-column:1; font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.8rem); font-weight:400; line-height:1.1; margin:14px 0 6px; }
-.am-head .intro { grid-column:2; grid-row:1 / 4; font-size:1rem; line-height:1.6; padding-top:36px; }
+.am-head { padding:72px 28px 40px; }
+.am-head h1 { font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.8rem); font-weight:400; line-height:1.1; margin:18px 0 6px; }
+.am-head .intro { margin-top:22px; columns:2; column-gap:40px; font-size:1rem; line-height:1.65; }
 .mos { padding:0 28px; margin:0; } .mos img { width:100%; height:auto; display:block; cursor:zoom-in; }
 .mos figcaption { font-family:var(--mono); font-size:0.68rem; color:var(--muted); padding-top:8px; }
-.two { padding:56px 28px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.two { padding:40px 28px 48px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
 .two h2, .words h2 { font-family:var(--serif); font-weight:400; font-size:1.7rem; line-height:1.15; margin-bottom:14px; }
 .two p { margin-bottom:12px; line-height:1.65; } .two .cred { font-family:var(--mono); font-size:0.72rem; color:var(--muted); }
 .two ol { padding-left:1.4em; font-family:var(--serif); font-size:1.3rem; line-height:1.3; } .two ol li { padding-left:6px; margin-bottom:14px; }
 .cierre { padding:0 28px 8px; display:flex; flex-wrap:wrap; gap:24px; } .cierre figure { margin:0; flex:0 1 420px; } .cierre img { width:100%; display:block; } .cierre figcaption { font-family:var(--mono); font-size:0.68rem; color:var(--muted); padding-top:8px; }
 .docs { list-style:none; padding:0; font-family:var(--serif); font-size:1.15rem; line-height:1.3; } .docs li { margin-bottom:14px; }
 .words { padding:56px 28px 0; } .words p { font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,2.1rem); line-height:1.35; color:var(--accent); }
-@media (max-width:768px) { .cierre { padding-left:16px; padding-right:16px; } .am-head, .two { grid-template-columns:minmax(0,1fr); padding-left:16px; padding-right:16px; gap:20px; } .am-head { gap:6px; } .am-head .intro { grid-column:1; grid-row:auto; padding-top:10px; } .mos, .words { padding-left:16px; padding-right:16px; } }
-.strip { padding:0 28px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; } .strip figure { margin:0; } .strip img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; cursor:zoom-in; }
+@media (max-width:768px) { .cierre { padding-left:16px; padding-right:16px; } .am-head, .two { grid-template-columns:minmax(0,1fr); padding-left:16px; padding-right:16px; gap:20px; } .am-head { gap:6px; } .am-head .intro { columns:1; margin-top:14px; } .mos, .words { padding-left:16px; padding-right:16px; } }
+.strip { padding:0 28px 48px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; } .strip figure { margin:0; } .strip img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; cursor:zoom-in; }
 .two .words { padding:0; } .two .words .hand { margin:0; line-height:1.35; } .two .words .cred { font-family:var(--mono); font-size:0.72rem; color:var(--muted); line-height:1.5; }
-.am-head .intro p { margin-bottom:12px; } .strip figcaption { font-family:var(--mono); font-size:0.6rem; line-height:1.45; color:var(--muted); padding-top:6px; }
-@media (max-width:768px) { .strip { padding:0 16px; grid-template-columns:repeat(3,minmax(0,1fr)); } .strip figure:nth-child(7) { display:none; } }
+.am-head .intro p { margin-bottom:12px; break-inside:avoid; } .strip figcaption { font-family:var(--mono); font-size:0.6rem; line-height:1.45; color:var(--muted); padding-top:6px; }
+@media (max-width:768px) { .strip { padding:0 16px 40px; grid-template-columns:repeat(3,minmax(0,1fr)); } .strip figure:nth-child(7) { display:none; } }
 </style>
 </head>
 <body>
@@ -170,36 +170,6 @@ body:not(.es) .lang-es-inline { display:none; }
   <p lang="es" class="hand">que la vida es maravillosa · cuando aprendí a tocar viola · yo quiero viajar a todos los países del mundo · Empresario o músico · que me gustan las ranas · conocer a alguien para toda la vida · Siempre juntos · un código morse</p></div>
 </section>
 <div class="strip"><figure class="gallery-item"><img src="../images/amadeus/detalle-1.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-2.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-3.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-4.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-5.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-6.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure><figure class="gallery-item"><img src="../images/amadeus/detalle-7.jpg" alt="Detalle de un collage"><figcaption><span class="lang-en-inline">Detail. Collage by a student of Amadeus Fundación.</span><span class="lang-es-inline">Detalle. Collage de estudiante de Amadeus Fundación.</span></figcaption></figure></div>
-<section class="two">
-  <div>
-    <h2><span class="lang-en-inline">How to know what changes</span><span class="lang-es-inline">Cómo saber qué cambia</span></h2>
-<p class="lang-en">The study proposes a follow-up that can start with the next students to enter. They answer a questionnaire before their first class and answer it again every year. Their answers are compared in three ways: between students who have spent more and less time in the program, with children from the same neighborhoods who did not sign up, and with those who signed up and never started.</p>
-<p class="lang-es">La investigación propone un seguimiento que puede empezar con los próximos estudiantes que entren. Responden un cuestionario antes de su primera clase y lo vuelven a responder cada año. Sus respuestas se comparan de tres maneras: entre quienes llevan más y menos tiempo en el programa, con niños de los mismos territorios que no se inscribieron, y con quienes se inscribieron y no empezaron.</p>
-<p class="lang-en">Amadeus has around 130 active students. With that number, only large changes would show in the first year, and finding nothing then would not prove that the program doesn't work. The follow-up becomes more precise with every new group.</p>
-<p class="lang-es">Amadeus tiene unos 130 estudiantes activos. Con ese número, en el primer año solo se notarían cambios grandes, y no encontrar nada en ese momento no probaría que el programa no funciona. El seguimiento se vuelve más preciso con cada grupo nuevo.</p>
-<p class="cred"><span class="lang-en-inline">Report (in Spanish): </span><span class="lang-es-inline">Informe: </span>Medición del impacto histórico y proyectado de Amadeus</p>
-  </div>
-  <figure class="gallery-item"><img src="../images/amadeus/tres-comparaciones.png" alt="Diagrama de las tres comparaciones del estudio y su calendario de medición" style="width:100%;display:block;cursor:zoom-in"></figure>
-</section>
-<section class="two">
-  <div>
-    <h2><span class="lang-en-inline">What to record</span><span class="lang-es-inline">Qué registrar</span></h2>
-<p class="lang-en">Amadeus is building its own data platform, Tonalia. I wrote the definitions it needs, such as who counts as a student and when someone has left, and a set of 27 indicators that go from attendance to staying in school. Five of them follow what the foundation calls the dimensions of being: self-concept, self-regulation, belonging and refuge, prosocial behavior, and life project.</p>
-<p class="lang-es">Amadeus está construyendo su propia plataforma de datos, Tonalia. Escribí las definiciones que necesita, como quién cuenta como estudiante y cuándo alguien se retiró, y una batería de 27 indicadores que van desde la asistencia hasta la permanencia en el colegio. Cinco de ellos siguen lo que la fundación llama las dimensiones del ser: autoconcepto, autorregulación, pertenencia y refugio, conducta prosocial y proyecto de vida.</p>
-<p class="lang-en">The first criterion is humanity before everything. If a measurement rule clashes with a human value, the human value prevails.</p>
-<p class="lang-es">El primer criterio es humanidad ante todo. Si una regla de medición choca con un valor humano, prevalece el valor humano.</p>
-<p class="cred"><span class="lang-en-inline">Report (in Spanish): </span><span class="lang-es-inline">Informe: </span>Diseño metodológico del MVP y batería de indicadores</p>
-  </div>
-  <div>
-    <h2><span class="lang-en-inline">How to read the numbers</span><span class="lang-es-inline">Cómo leer las cifras</span></h2>
-<p class="lang-en">The last document is a guide for the team. It explains what each number in Tonalia says and what it doesn't say. Comparing a school's attendance with its own attendance last year is useful. Comparing the wellbeing of the two schools is not, because they serve different populations and have few students.</p>
-<p class="lang-es">El último documento es una guía para el equipo. Explica qué dice y qué no dice cada cifra de Tonalia. Comparar la asistencia de una escuela con la suya del año pasado sirve. Comparar el bienestar de las dos escuelas no, porque atienden poblaciones distintas y tienen pocos estudiantes.</p>
-<p class="lang-en">It also has a review for the end of each semester, the steps to follow when a family comes to register from February 2027 on, and a new report for allies, which keeps the word impact for when there is a comparison to support it.</p>
-<p class="lang-es">También trae una revisión para el cierre de cada semestre, los pasos a seguir cuando una familia llega a registrarse desde febrero de 2027, y un informe nuevo para aliados, que reserva la palabra impacto para cuando haya una comparación que la sostenga.</p>
-<p class="cred"><span class="lang-en-inline">Report (in Spanish): </span><span class="lang-es-inline">Informe: </span>Guía de uso del tablero para el aprendizaje organizacional</p>
-  </div>
-</section>
-
 <footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
 
 <!-- LIGHTBOX -->
