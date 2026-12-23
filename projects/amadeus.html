@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>Amadeus — Sara Arango Franco</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --text: #1C1917;
+  --muted: #78716C;
+  --line: #ffffff;
+  --accent: #B91C1C;
+  --green: #365E4C;
+  --serif: 'EB Garamond', Georgia, serif;
+  --mono: 'Space Mono', monospace;
+  --sans: 'Outfit', system-ui, sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+body { font-family:var(--sans); font-weight:400; line-height:1.6; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+::selection { background:var(--accent); color:#fff; }
+a { color:var(--text); text-decoration:none; }
+a:hover { color:var(--accent); }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:100; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; justify-content:space-between; align-items:center; }
+nav .name { font-family:var(--serif); font-size:1.05rem; font-weight:400; }
+nav .links { display:flex; gap:20px; align-items:center; }
+nav .links a { font-family:var(--mono); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); }
+nav .links a:hover { color:var(--text); }
+.lang-toggle { background:none; border:none; font-family:var(--mono); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); cursor:pointer; padding:2px 0; border-bottom:1px dotted var(--muted); }
+.lang-toggle:hover { color:var(--text); border-color:var(--text); }
+
+.back { font-family:var(--mono); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); }
+.back:hover { color:var(--text); }
+
+.proj-head {
+  padding:72px 28px 16px;
+  display:grid; grid-template-columns:auto 1fr; gap:8px 32px; align-items:start;
+}
+.proj-head .back { grid-column:1 / -1; }
+.proj-head h1 { grid-column:1 / -1; }
+.proj-head .proj-meta { grid-column:1; }
+.proj-head .proj-tags { grid-column:1; margin-bottom:0; }
+.proj-head .proj-desc { grid-column:2; grid-row:3 / 5; max-width:none; }
+
+.proj-head h1 { font-family:var(--serif); font-size:clamp(1.8rem, 4vw, 2.8rem); font-weight:400; line-height:1.1; margin-bottom:8px; }
+.proj-meta { font-family:var(--mono); font-size:0.68rem; color:var(--muted); letter-spacing:0.02em; margin-bottom:8px; }
+.proj-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+.proj-tags span { font-family:var(--mono); font-size:0.55rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); border:1px solid var(--line); padding:2px 10px; }
+.proj-desc { font-size:0.95rem; line-height:1.7; margin-bottom:8px; }
+
+.sep { border:none; border-top:1px solid var(--line); margin:0 28px; }
+
+.gallery-sec { padding:16px 28px 16px; }
+.gallery-label { font-family:var(--mono); font-size:0.58rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted); margin-bottom:8px; }
+
+.gallery-item { overflow:hidden; cursor:pointer; }
+.gallery-item img { width:100%; display:block; }
+.gallery-item .caption { padding:6px 0; font-family:var(--mono); font-size:0.6rem; color:var(--muted); line-height:1.4; }
+
+.ext-link { font-family:var(--mono); font-size:0.65rem; color:var(--muted); border-bottom:1px solid var(--line); }
+.ext-link:hover { color:var(--text); border-color:var(--text); }
+
+.lightbox { display:none; position:fixed; inset:0; z-index:200; background:rgba(10,10,10,0.92); align-items:center; justify-content:center; cursor:pointer; }
+.lightbox.active { display:flex; }
+.lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; }
+.lightbox-close { position:fixed; top:20px; right:28px; font-family:var(--mono); font-size:0.75rem; color:#999; cursor:pointer; z-index:201; }
+.lightbox-close:hover { color:#fff; }
+
+footer { padding:16px 28px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.58rem; color:var(--muted); border-top:1px solid var(--line); }
+
+@media (max-width:768px) {
+  .proj-head { grid-template-columns:1fr; }
+  .proj-head .proj-desc { grid-column:1; grid-row:auto; }
+  .proj-head, .gallery-sec { padding-left:16px; padding-right:16px; }
+  .sep { margin-left:16px; margin-right:16px; }
+}
+
+.lang-es { display:none; }
+body.es .lang-en { display:none; }
+body.es .lang-es { display:block; }
+body.es .lang-es-inline { display:inline; }
+body.es .lang-en-inline { display:none; }
+body:not(.es) .lang-es-inline { display:none; }
+@media (max-width:768px) { .net-grid { grid-template-columns:1fr !important; } .net-grid img { max-width:100% !important; } }
+
+
+.am-head { padding:72px 28px 32px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 40px; align-items:start; }
+.am-head .back, .am-head .proj-meta { grid-column:1; } .am-head h1 { grid-column:1; font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.8rem); font-weight:400; line-height:1.1; margin:14px 0 6px; }
+.am-head .intro { grid-column:2; grid-row:1 / 4; font-size:1.1rem; line-height:1.6; padding-top:36px; }
+.mos { padding:0 28px; margin:0; } .mos img { width:100%; height:auto; display:block; cursor:zoom-in; }
+.mos figcaption { font-family:var(--mono); font-size:0.68rem; color:var(--muted); padding-top:8px; }
+.two { padding:56px 28px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.two h2, .words h2 { font-family:var(--serif); font-weight:400; font-size:1.7rem; line-height:1.15; margin-bottom:14px; }
+.two p { margin-bottom:12px; line-height:1.65; } .two .cred { font-family:var(--mono); font-size:0.72rem; color:var(--muted); }
+.two ol { padding-left:1.4em; font-family:var(--serif); font-size:1.3rem; line-height:1.3; } .two ol li { padding-left:6px; margin-bottom:14px; }
+.cierre { padding:0 28px 8px; display:flex; flex-wrap:wrap; gap:24px; } .cierre figure { margin:0; flex:0 1 420px; } .cierre img { width:100%; display:block; } .cierre figcaption { font-family:var(--mono); font-size:0.68rem; color:var(--muted); padding-top:8px; }
+.docs { list-style:none; padding:0; font-family:var(--serif); font-size:1.15rem; line-height:1.3; } .docs li { margin-bottom:14px; }
+.words { padding:56px 28px 0; } .words p { font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,2.1rem); line-height:1.35; color:var(--accent); }
+@media (max-width:768px) { .cierre { padding-left:16px; padding-right:16px; } .am-head, .two { grid-template-columns:minmax(0,1fr); padding-left:16px; padding-right:16px; gap:20px; } .am-head { gap:6px; } .am-head .intro { grid-column:1; grid-row:auto; padding-top:10px; } .mos, .words { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<script src="../js/lang.js"></script>
+
+<nav>
+  <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
+  <div class="links">
+    <a href="../index.html#work"><span class="lang-en-inline">Work</span><span class="lang-es-inline">Trabajo</span></a>
+    <a href="../index.html#writing"><span class="lang-en-inline">Writing</span><span class="lang-es-inline">Escritos</span></a>
+    <a href="../cv.html">CV</a>
+    <a href="../index.html#about"><span class="lang-en-inline">About</span><span class="lang-es-inline">Acerca</span></a>
+    <button class="lang-toggle">ES</button>
+  </div>
+</nav>
+
+<header class="am-head">
+  <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
+  <h1><span class="lang-en-inline">Amadeus: images, imaginaries and imagination</span><span class="lang-es-inline">Amadeus: imágenes, imaginarios e imaginación</span></h1>
+  <p class="proj-meta">2026 · Amadeus Fundación · Bello, Antioquia</p>
+  <div class="intro">
+<p class="lang-en">Amadeus Fundación teaches music to children and young people in Bello, Antioquia. The work of 2026 began with questions of evidence. How many people have gone through the foundation, and how would it know whether something changed for them? It also led to two collage workshops, because subjectivity and expression exceed what any metric or indicator can capture.</p>
+<p class="lang-es">Amadeus Fundación forma en música a niñas, niños y jóvenes en Bello, Antioquia. El trabajo de 2026 empezó con preguntas de evidencia. ¿Cuántas personas han pasado por la fundación, y cómo sabría ella si algo les cambió? También llevó a dos talleres de collage, porque la subjetividad y la expresión exceden lo que cualquier métrica o indicador pueda capturar.</p>
+  </div>
+</header>
+<section class="two">
+  <div>
+    <h2><span class="lang-en-inline">Two workshops, 48 collages</span><span class="lang-es-inline">Dos talleres, 48 collages</span></h2>
+<p class="lang-en">On November 24 and 25, 2026, 48 children between 8 and 13 years old, 24 at each school, answered five questions with images. Their collages were composed into two collective works that stay at the schools. Each mosaic has a piece made to measure that completes the 5 × 5 grid.</p>
+<p class="lang-es">El 24 y el 25 de noviembre de 2026, 48 niñas y niños de 8 a 13 años, 24 en cada sede, respondieron con imágenes a cinco preguntas. Con sus collages se compusieron dos obras colectivas que se quedan en las sedes. Cada mosaico tiene una pieza hecha a medida que completa la cuadrícula de 5 × 5.</p>
+<p class="lang-en">Collage works with matter that already exists and transforms it. In that sense it is itself evidence of transformation.</p>
+<p class="lang-es">El collage trabaja con materia que ya existe y la transforma, y en ese sentido es él mismo evidencia de transformación.</p>
+    <p class="cred"><span class="lang-en-inline">Workshops with Maria Isabel Pérez</span><span class="lang-es-inline">Talleres con Maria Isabel Pérez</span></p>
+  </div>
+  <ol><li><span class="lang-en-inline">What images or colors represent what you feel when you cross the door into Amadeus?</span><span class="lang-es-inline">¿Qué imágenes o colores representan lo que sientes cuando cruzas la puerta de Amadeus?</span></li><li><span class="lang-en-inline">What did you discover about yourself this year at Amadeus that you didn't know you had?</span><span class="lang-es-inline">¿Qué descubriste de ti mismo este año en Amadeus que antes no sabías que tenías?</span></li><li><span class="lang-en-inline">What was the most demanding moment of the year, and what image can show how you got through it?</span><span class="lang-es-inline">¿Cuál fue el momento más exigente del año y qué imagen puede mostrar cómo lo superaste?</span></li><li><span class="lang-en-inline">What do your classmates, your teachers or your orchestra mean to you?</span><span class="lang-es-inline">¿Qué significan tus compañeros, tus profesores o tu orquesta para ti?</span></li><li><span class="lang-en-inline">What do you dream of for your future?</span><span class="lang-es-inline">¿Qué sueñas para tu futuro?</span></li></ol>
+</section>
+<div class="cierre">
+  <figure class="gallery-item"><img src="../images/amadeus/cierre-pachelly.jpg" alt="Collage con un corazón rojo y las palabras un solo corazón"><figcaption><span class="lang-en-inline">Closing piece, Pachelly</span><span class="lang-es-inline">Pieza de cierre, Pachelly</span></figcaption></figure>
+  <figure class="gallery-item"><img src="../images/amadeus/cierre-tierradentro.jpg" alt="Collage con un corazón rosado y las palabras un solo corazón"><figcaption><span class="lang-en-inline">Closing piece, Tierradentro</span><span class="lang-es-inline">Pieza de cierre, Tierradentro</span></figcaption></figure>
+</div>
+<section class="two">
+  <div>
+    <h2><span class="lang-en-inline">Counting, and what comes after</span><span class="lang-es-inline">Contar, y lo que sigue</span></h2>
+<p class="lang-en">The first report reconstructs the historical count. It also proposes how to evaluate what comes next, with a baseline when students enter, yearly follow-up and an external comparison group. None of the designs denies the program to anyone.</p>
+<p class="lang-es">El primer informe reconstruye el conteo histórico. También propone cómo evaluar lo que viene, con una línea de base al ingreso, seguimiento anual y un grupo de comparación externo. Ninguno de los diseños le niega el programa a nadie.</p>
+<p class="lang-en">Two more documents turn that into daily practice inside Tonalia, the foundation's data platform. Their first criterion is humanity before everything. When a rule of measurement and a human value pull apart, the human value prevails.</p>
+<p class="lang-es">Otros dos documentos llevan eso a la práctica diaria en Tonalia, la plataforma de datos de la fundación. Su primer criterio es humanidad ante todo. Ante una tensión entre un precepto de medición y un valor humano, prevalece el valor humano.</p>
+  </div>
+  <ul class="docs">
+    <li>Medición del impacto histórico y proyectado de Amadeus</li>
+    <li>Imágenes, imaginarios e imaginación: talleres de collage como evaluación de impacto en Amadeus</li>
+    <li>Diseño metodológico del MVP y batería de indicadores</li>
+    <li>Guía de uso del tablero para el aprendizaje organizacional</li>
+  </ul>
+</section>
+
+<footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+  <span class="lightbox-close">✕ <span class="lang-en-inline">close</span><span class="lang-es-inline">cerrar</span></span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+</script>
+
+
+</body>
+</html>

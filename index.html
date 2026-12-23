@@ -19,10 +19,10 @@ nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:fl
 nav a,nav button{padding:8px 0;min-height:40px}nav a:hover,nav button:hover{color:var(--red)}
 h1{font:300 clamp(2.8rem,5.6vw,5.2rem)/.9 var(--se);letter-spacing:-.035em}
 .who{font:400 clamp(1.05rem,1.45vw,1.35rem)/1.42 var(--se);max-width:36em;padding-bottom:.5em}
-.types{padding:22px var(--g) 18px;display:flex;flex-wrap:wrap;gap:0 .75em;align-items:baseline;font:400 clamp(1.3rem,1.95vw,1.8rem)/1.35 var(--se)}
-.types button{color:var(--mut);transition:color .2s}.types button:hover{color:var(--ink)}
+.types{padding:22px var(--g) 18px;display:flex;flex-wrap:wrap;gap:0 .75em;align-items:baseline;font:400 clamp(1.15rem,1.5vw,1.45rem)/1.4 var(--se)}
+.types button{color:var(--mut);transition:color .2s}.types button:hover{color:var(--ink)}.types button:disabled{opacity:.35;cursor:default}
 .types button[aria-pressed=true]{color:var(--red);font-style:italic}
-.types sup{font:500 .8125rem/1 'Hanken Grotesk',sans-serif;margin-left:.2em;vertical-align:super;font-style:normal}
+.types sup{font:500 .7rem/1 'Hanken Grotesk',sans-serif;margin-left:.2em;vertical-align:super;font-style:normal}
 #still{margin-left:auto;font:500 .9rem/1 'Hanken Grotesk',sans-serif;color:var(--mut);min-height:40px}
 </style></head><body>
 <script src="js/lang.js"></script>
@@ -62,7 +62,7 @@ h2{font:300 clamp(2.2rem,5vw,4.2rem)/.95 var(--se);letter-spacing:-.025em;margin
 #about{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
 #about img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block;min-height:360px}
 #about div{padding:clamp(28px,4vw,60px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-#about h2{margin:0}#about p{font:400 1.15rem/1.45 var(--se)}
+#about h2{margin:0}#about p{font:400 1.08rem/1.45 var(--se)}
 #about ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}#about li a{border-bottom:1px solid}
 @media(max-width:820px){#about,#writing li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -74,8 +74,8 @@ h2{font:300 clamp(2.2rem,5vw,4.2rem)/.95 var(--se);letter-spacing:-.025em;margin
 <li><a href="https://sarangof.substack.com"><b>Substack</b></a><span><i class="es">Otros textos</i><i class="en">Other writing</i></span></li></ul></section>
 <section id="about"><img src="images/home/sara.jpg" alt="Sara Arango Franco sentada junto a una lámpara y un cuadro que dice I'm not a robot"><div>
 <h2>Ruido y Señal</h2>
-<p class="es">Ingeniera matemática (EAFIT) y científica de datos urbanos (NYU). Trabaja hacia un libro que usa el ruido como lente para el territorio, los algoritmos, el duelo, la extorsión, el canto de los pájaros y los comunes.</p>
-<p class="en">Mathematical engineer (EAFIT) and urban data scientist (NYU). She is working toward a book that uses noise as a lens for territory, algorithms, grief, extortion, birdsong, and the commons.</p>
+<p class="es">Sara Arango-Franco es artista-investigadora y vive en Medellín, Colombia. Su trabajo hace visibles sistemas invisibles. Lo hace a través del collage, la escritura y la tecnología, desde la ciencia de la complejidad y la intuición poética. Su dispositivo Radio Aburrá filtra el ruido urbano para que quien escucha pueda sintonizarse en tiempo real con los pájaros que tiene alrededor. Cofundó el Organismo de arte simpoiético, en el que diez artistas de cuatro continentes hicieron crecer un cuerpo de obras como una red de citas. Formada como ingeniera matemática y científica de datos urbanos, ha pasado años siguiendo la evidencia de lo que funciona y lo que no en lo público, con agencias e instituciones de Colombia, Estados Unidos, México, Nigeria y Australia. Lo que escribe ahora mira los algoritmos como entidades funcionalmente espirituales, y explora el ruido como un mecanismo que impulsa y refleja la fragmentación social.</p>
+<p class="en">Sara Arango-Franco is an artist-researcher based in Medellín, Colombia. Her work makes invisible systems visible. Drawing on complexity science and poetic intuition, she does this through collage, writing and technology. Her device Radio Aburrá filters urban noise so listeners can tune to the surrounding birds in real time. She co-founded the Sympoietic Art Organism, in which ten artists on four continents grew a body of artworks as a citation network. Trained as a mathematical engineer and urban data scientist, she has spent years following the evidence of what works and what doesn't in the public realm, with agencies and institutions in Colombia, the United States, Mexico, Nigeria and Australia. Her current writing looks at algorithms as functionally spiritual entities, and explores noise as a mechanism that drives and mirrors social fragmentation.</p>
 <ul><li><a href="mailto:sarangofc@gmail.com">sarangofc@gmail.com</a></li><li><a href="https://www.instagram.com/paraconsistenta/">Instagram</a></li><li><a href="https://github.com/sarangof">GitHub</a></li><li><a href="https://www.linkedin.com/in/sara-arango-franco-91918910b/">LinkedIn</a></li></ul></div></section>
 </main>
 <script>{
@@ -84,30 +84,25 @@ const T={art:['arte','art'],writing:['escritura','writing'],sound:['sonido','sou
 // key, page, columns, picture ratio, pictures, how it changes, types, date es/en, title es/en, line es/en
 const P=[
 ['net','edgelands-network',6,1.217,0,'','civic data art',['2024–2026','2024–2026'],['Visualización de la red Edgelands','Edgelands Network Visualization'],['Una red que se mueve con las manos. Cada nodo es una persona de la comunidad.','A network moved with the hands. Each node is a person in the community.']],
-['radio','radio-aburra',3,0.78,4,'wave','art sound research',['2024, en curso','2024, ongoing'],['Radio Aburrá','Radio Aburrá'],['Un dispositivo que atenúa el ruido de la ciudad y amplifica el canto de los pájaros.','A device that attenuates city noise and amplifies birdsong.']],
-['collage','collage',3,0.78,3,'tear','art',['2020, en curso','2020, ongoing'],['Collage','Collage'],['Juntar lo irreconciliable, hacer paces con lo inverosímil.','Joining what cannot naturally cohere.']],
+['radio','radio-aburra',3,0.78,3,'wave','art sound research',['2024, en curso','2024, ongoing'],['Radio Aburrá','Radio Aburrá'],['Un dispositivo que atenúa el ruido de la ciudad y amplifica el canto de los pájaros.','A device that attenuates city noise and amplifies birdsong.']],
+['collage','collage',4,.78,7,'tear','art',['2020, en curso','2020, ongoing'],['Collage','Collage'],['Juntar lo irreconciliable, hacer paces con lo inverosímil.','Joining what cannot naturally cohere.']],
 ['data','data-collage',2,1,5,'pixel','art data',['2020, en curso','2020, ongoing'],['Collage con datos','Data collage'],['Imágenes procesadas como matrices. El computador opera sobre ellas como la memoria sobre la experiencia.','Images processed as matrices. The computer works on them as memory works on experience.']],
-['mon','monumento',2,0.98,3,'draw','art writing sound',['2025, en curso','2025, ongoing'],['Monumento','Monumento'],['Nueve días de escritura ininterrumpida en verso.','Nine days of uninterrupted writing in verse.']],
+['mon','monumento',2,0.98,3,'draw','writing art sound',['2025, en curso','2025, ongoing'],['Monumento','Monumento'],['Nueve días de escritura ininterrumpida en verso.','Nine days of uninterrupted writing in verse.']],
 ['ruido','el-ruido-y-la-separacion',4,1.36,2,'part','writing sound',['2024','2024'],['El ruido y la separación','El ruido y la separación'],['Ensayo sobre el ruido como patología social.','An essay on noise as social pathology.']],
 ['foto','photography',4,1.5,4,'light','art',['2012, en curso','2012, ongoing'],['Fotografía','Photography'],['Fotografía análoga como práctica de atención.','Analog photography as a practice of attention.']],
 ['virg','virgenes-del-metro',2,1.2,2,'fold','data art civic cities',['2024','2024'],['Las Vírgenes del Metro','Las Vírgenes del Metro'],['Mapa interactivo de las obras marianas del Metro de Medellín.','An interactive map of the Marian artworks of the Medellín Metro.']],
 ['symp','sympoietic',4,1.36,3,'grow','art research',['2025','2025'],['Organismo de arte simpoiético','Sympoietic art organism'],['Diez artistas. Cada pieza nueva cita a las que ya existen.','Ten artists. Each new piece cites the ones that already exist.']],
 ['muerte','collage-about-death',3,1.33,2,'light','art research',['2025','2025'],['Un collage sobre la muerte','A collage about death'],['','']],
 ['matza','matza-edgelands',3,1.5,3,'tear','art research',['2022','2022'],['MATZA × Edgelands','MATZA × Edgelands'],['Residencia con once artistas de Colombia, Kenia y Suiza.','A residency with eleven artists from Colombia, Kenya and Switzerland.']],
+['amadeus','amadeus',3,1.33,2,'tear','art research data',['2026','2026'],['Amadeus: imágenes, imaginarios e imaginación','Amadeus: images, imaginaries and imagination'],['','']],
 ['shape','shape-compactness',2,0.9,1,'','research data cities policy',['2018','2018'],['Compacidad de huellas urbanas','Shape compactness of urban footprints'],['','']],
 ['drop','dropping-the-pin',3,1.33,1,'','data civic cities',['2023','2023'],['Dropping the Pin: cámaras de vigilancia en Ginebra','Dropping the Pin on Surveillance'],['Un mapa colaborativo de 423 cámaras.','A collaborative map of 423 cameras.']],
 ['rep','edgelands-reports',3,1.5,2,'light','research data civic policy cities',['2021–2026','2021–2026'],['Edgelands: informes e investigación','Edgelands: reports and research'],['','']],
 ['civic','civic-practice',2,1.5,1,'','civic policy cities',['',''],['Práctica cívica','Civic practice'],['','']],
 ['uri','urban-regularity-index',3,1.9,1,'','research data cities policy',['2024–2026','2024–2026'],['Índice de regularidad urbana','Urban regularity index'],['','']],
-['nyu','nyu-litmus',2,1.3,1,'','research data policy cities',['2017–2022','2017–2022'],['NYU Marron / Litmus','NYU Marron / Litmus'],['','']],
-['pz0','collage',2,0.784,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']],
-['pz1','collage',3,1.334,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']],
-['pz2','collage',3,1.22,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']],
-['pz3','collage',2,0.767,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']],
-['pz4','collage',2,0.781,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']],
-['pz5','collage',2,0.83,1,'','art',['2022','2022'],['Collage análogo','Analog collage'],['','']]
+['nyu','nyu-litmus',2,1.3,1,'','research data policy cities',['2017–2022','2017–2022'],['NYU Marron / Litmus','NYU Marron / Litmus'],['','']]
 ].map(([k,u,w,r,n,fx,tags,d,t,p])=>({k,u,w,r,n,fx,tags:tags.split(' '),d,t,p,at:0}));
-let es=true,filter='',moving=!still,busy=0;
+const pickd=new Set;let es=true,moving=!still,busy=0;
 const mos=$('mos');
 for(const o of P){const a=o.el=document.createElement('a');a.className='t'+(o.w>5?' w2':o.w<3?' w0':'');a.href=S+o.u+'.html';
  a.innerHTML=`<div class="pic">${o.k==='net'?`<video src="videos/edgelands-network-loop.mp4" poster="images/home/net.jpg" ${still?'':'autoplay'} muted loop playsinline></video>`:`<img src="images/home/${o.k}0.jpg" alt=""><canvas hidden></canvas>`}</div><div class="cap"></div>`;
@@ -117,7 +112,7 @@ for(const o of P){const a=o.el=document.createElement('a');a.className='t'+(o.w>
    and keeps the arrangement that leaves the least empty space. The network video always opens it. */
 const SEED=1+Math.random()*2147483000|0;
 function lay(){const W=mos.clientWidth,n=W>640?Math.min(24,Math.max(12,Math.round(W/64))):6,g=W>720?18:12,gy=W>720?26:20,cw=(W-g*(n-1))/n;if(!W)return;
- const L=P.filter(o=>!filter||o.tags.includes(filter)),few=L.length<6;
+ const L=P.filter(has),few=L.length<6;
  for(const o of L){o.s=Math.min(n,o.w+(few&&o.w<6?1:0));o.wd=cw*o.s+g*(o.s-1);o.el.style.width=o.wd+'px';o.pic.style.height=o.wd/o.r+'px'}
  for(const o of L)o.h=o.pic.offsetHeight+o.cap.offsetHeight;
  const place=q=>{const c=Array(n).fill(0),out=[];let waste=0;for(const o of q){let b=0,bs=1e9;for(let i=0;i<=n-o.s;i++){const y=Math.max(...c.slice(i,i+o.s));let hole=0;for(let j=i;j<i+o.s;j++)hole+=y-c[j];const v=y+hole/o.s*.6;if(v<bs-1){bs=v;b=i}}
@@ -164,11 +159,12 @@ async function go(o){if(still||!o.fx||o.on||busy>2)return;o.on=1;busy++;try{cons
 const seen=new Set,io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.6});P.forEach(o=>io.observe(o.el));
 setInterval(()=>{if(!moving||busy||document.hidden)return;const q=P.filter(o=>o.fx&&!o.on&&seen.has(o.el)&&!o.el.classList.contains('off')).sort((a,b)=>(a.last||0)-(b.last||0));if(q[0])go(q[0])},1500);
 
-function types(){const c=k=>P.filter(o=>!k||o.tags.includes(k)).length;$('work').innerHTML=[['',['todo','everything']],...Object.entries(T)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${filter===k}">${v[es?0:1]}<sup>${c(k)}</sup></button>`).join('')+(still?'':`<button id="still">${moving?(es?'Pausar imágenes':'Pause pictures'):(es?'Mover imágenes':'Move pictures')}</button>`);
- for(const b of $('work').querySelectorAll('[data-k]'))b.onclick=()=>{filter=filter===b.dataset.k?'':b.dataset.k;types();lay()};
+const has=o=>[...pickd].every(k=>o.tags.includes(k));
+function types(){const c=k=>k?P.filter(o=>has(o)&&o.tags.includes(k)).length:P.length;$('work').innerHTML=[['',['todo','everything']],...Object.entries(T)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k?pickd.has(k):!pickd.size}" ${c(k)?'':'disabled'}>${v[es?0:1]}<sup>${c(k)}</sup></button>`).join('')+(still?'':`<button id="still">${moving?(es?'Pausar imágenes':'Pause pictures'):(es?'Mover imágenes':'Move pictures')}</button>`);
+ for(const b of $('work').querySelectorAll('[data-k]'))b.onclick=()=>{const k=b.dataset.k;if(!k)pickd.clear();else pickd.has(k)?pickd.delete(k):pickd.add(k);types();lay();document.querySelector(`#work [data-k="${k}"]`).focus({preventScroll:true})};
  if(!still)$('still').onclick=()=>{moving=!moving;const v=document.querySelector('video');moving?v.play():v.pause();types()}}
 function lang(){es=document.body.classList.contains('es');const i=es?0:1;
- for(const o of P){o.cap.innerHTML=`<small>${[o.d[i],o.k.startsWith('pz')?'':o.tags.map(k=>T[k][i]).slice(0,o.w<3?1:2).join(', ')].filter(Boolean).join(' · ')}</small><strong>${o.t[i]}</strong>${o.p[i]?`<p>${o.p[i]}</p>`:''}`}types();lay()}
+ for(const o of P){o.cap.innerHTML=`<small>${[o.d[i],o.tags.map(k=>T[k][i]).slice(0,2).join(', ')].filter(Boolean).join(' · ')}</small><strong>${o.t[i]}</strong>${o.p[i]?`<p>${o.p[i]}</p>`:''}`}types();lay()}
 // js/lang.js decides the language and handles the button; this follows it
 lang();new MutationObserver(()=>{if(document.body.classList.contains('es')!==es)lang()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 let W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;lay()}});document.fonts?.ready.then(lay);
