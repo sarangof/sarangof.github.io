@@ -14,11 +14,11 @@ body{background:#fff;color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,s
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 body.es .en,body:not(.es) .es{display:none}
-header{padding:18px var(--g) 0;display:grid;grid-template-columns:1fr auto;gap:14px 40px;align-items:baseline}
-nav{grid-area:1/2;display:flex;flex-wrap:wrap;gap:4px 22px}h1{grid-area:1/1}
+header{padding:8px var(--g) 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(32px,4.5vw,72px);align-items:center}
+nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end}h1{white-space:nowrap}
 nav a,nav button{padding:8px 0;min-height:40px}nav a:hover,nav button:hover{color:var(--red)}
 h1{font:300 clamp(2.3rem,3.6vw,3.4rem)/1 var(--se);font-variation-settings:'opsz' 72;letter-spacing:-.035em;color:var(--blue)}
-.who{grid-column:1/-1;font:400 clamp(1.05rem,1.45vw,1.35rem)/1.42 var(--se);max-width:66em;text-wrap:balance}
+.who{font:400 clamp(1.05rem,1.3vw,1.25rem)/1.45 var(--se);text-wrap:pretty}
 .types{padding:22px var(--g) 18px;display:flex;flex-wrap:wrap;gap:0 .75em;align-items:baseline;font:400 clamp(1.15rem,1.5vw,1.45rem)/1.4 var(--se)}
 .types button{color:var(--mut);transition:color .2s}.types button:hover{color:var(--ink)}.types button:disabled{opacity:.35;cursor:default}
 .types button[aria-pressed=true]{color:var(--red);font-style:italic}
@@ -48,7 +48,7 @@ h1{font:300 clamp(2.3rem,3.6vw,3.4rem)/1 var(--se);font-variation-settings:'opsz
 .t.w2 .cap p{font-size:1rem}
 .t.w0 .cap strong{font-size:1.02rem}
 .t:hover strong{color:var(--red)}
-@media(max-width:720px){header{grid-template-columns:minmax(0,1fr);padding-top:6px;gap:8px}nav{grid-area:auto}h1{grid-area:auto}#still{margin-left:0}}
+@media(max-width:720px){header{grid-template-columns:minmax(0,1fr);gap:8px}nav{justify-content:flex-start}#still{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <main><div id="mos"></div><noscript><p style="padding:0 24px"><a href="projects/radio-aburra.html">Radio Aburrá</a> · <a href="projects/edgelands-network.html">Edgelands Network</a> · <a href="projects/collage.html">Collage</a> · <a href="projects/data-collage.html">Data collage</a> · <a href="projects/monumento.html">Monumento</a></p></noscript><div hidden></div>
@@ -74,8 +74,8 @@ h2{font:300 clamp(2.2rem,5vw,4.2rem)/.95 var(--se);letter-spacing:-.025em;margin
 <li><a href="https://sarangof.substack.com"><b>Substack</b></a><span><i class="es">Otros textos</i><i class="en">Other writing</i></span></li></ul></section>
 <section id="about"><img src="images/home/sara.jpg" alt="Sara Arango Franco sentada junto a una lámpara y un cuadro que dice I'm not a robot"><div>
 <h2>Ruido y Señal</h2>
-<p class="es">Sara Arango-Franco es artista-investigadora y vive en Medellín, Colombia. Su trabajo hace visibles sistemas invisibles. Lo hace a través del collage, la escritura y la tecnología, desde la ciencia de la complejidad y la intuición poética. Formada como ingeniera matemática y científica de datos urbanos, ha pasado años siguiendo la evidencia de lo que funciona y lo que no en lo público, con agencias e instituciones de varios países. Lo que escribe ahora mira los algoritmos como entidades funcionalmente espirituales, y explora el ruido como un mecanismo que impulsa y refleja la fragmentación social.</p>
-<p class="en">Sara Arango-Franco is an artist-researcher based in Medellín, Colombia. Her work makes invisible systems visible. Drawing on complexity science and poetic intuition, she does this through collage, writing and technology. Trained as a mathematical engineer and urban data scientist, she has spent years following the evidence of what works and what doesn't in the public realm, with agencies and institutions in several countries. Her current writing looks at algorithms as functionally spiritual entities, and explores noise as a mechanism that drives and mirrors social fragmentation.</p>
+<p class="es">Sara Arango-Franco es artista-investigadora y vive en Medellín, Colombia. Su trabajo hace visibles sistemas invisibles. Lo hace a través del collage, la escritura y la tecnología, desde la ciencia de la complejidad y la intuición poética. Formada como ingeniera matemática y científica de datos urbanos, ha pasado años siguiendo la evidencia de lo que funciona y lo que no en lo público, con agencias e instituciones de varios países. Su escritura reciente mira los algoritmos como entidades funcionalmente espirituales, y explora el ruido como un mecanismo que impulsa y refleja la fragmentación social.</p>
+<p class="en">Sara Arango-Franco is an artist-researcher based in Medellín, Colombia. Her work makes invisible systems visible. Drawing on complexity science and poetic intuition, she does this through collage, writing and technology. Trained as a mathematical engineer and urban data scientist, she has spent years following the evidence of what works and what doesn't in the public realm, with agencies and institutions in several countries. Her recent writing looks at algorithms as functionally spiritual entities, and explores noise as a mechanism that drives and mirrors social fragmentation.</p>
 <ul><li><a href="mailto:sarangofc@gmail.com">sarangofc@gmail.com</a></li><li><a href="https://www.instagram.com/paraconsistenta/">Instagram</a></li><li><a href="https://github.com/sarangof">GitHub</a></li><li><a href="https://www.linkedin.com/in/sara-arango-franco-91918910b/">LinkedIn</a></li></ul></div></section>
 </main>
 <script>{
@@ -84,12 +84,12 @@ const T={art:['arte','art'],writing:['escritura','writing'],sound:['sonido','sou
 // key, page, columns, picture ratio, pictures, how it changes, types, date es/en, title es/en, line es/en
 const P=[
 ['net','edgelands-network',6,1.217,0,'','civic data art',['2024–2026','2024–2026'],['Visualización de la red Edgelands','Edgelands Network Visualization'],['Una red que se mueve con las manos. Cada nodo es una persona de la comunidad.','A network moved with the hands. Each node is a person in the community.']],
-['radio','radio-aburra',3,0.78,3,'wave','art sound research',['2024, en curso','2024, ongoing'],['Radio Aburrá','Radio Aburrá'],['Un dispositivo que atenúa el ruido de la ciudad y amplifica el canto de los pájaros.','A device that attenuates city noise and amplifies birdsong.']],
-['collage','collage',4,.78,7,'tear','art',['2020, en curso','2020, ongoing'],['Collage','Collage'],['Juntar lo irreconciliable, hacer paces con lo inverosímil.','Joining what cannot naturally cohere.']],
-['data','data-collage',2,1,5,'pixel','art data',['2020, en curso','2020, ongoing'],['Collage con datos','Data collage'],['Imágenes procesadas como matrices. El computador opera sobre ellas como la memoria sobre la experiencia.','Images processed as matrices. The computer works on them as memory works on experience.']],
-['mon','monumento',2,0.98,3,'draw','writing art sound',['2025, en curso','2025, ongoing'],['Monumento','Monumento'],['Nueve días de escritura ininterrumpida en verso.','Nine days of uninterrupted writing in verse.']],
+['radio','radio-aburra',3,0.78,3,'wave','art sound research',['2024','2024'],['Radio Aburrá','Radio Aburrá'],['Un dispositivo que atenúa el ruido de la ciudad y amplifica el canto de los pájaros.','A device that attenuates city noise and amplifies birdsong.']],
+['collage','collage',4,.78,7,'tear','art',['2020','2020'],['Collage','Collage'],['Juntar lo irreconciliable, hacer paces con lo inverosímil.','Joining what cannot naturally cohere.']],
+['data','data-collage',2,1,5,'pixel','art data',['2020','2020'],['Collage con datos','Data collage'],['Imágenes procesadas como matrices. El computador opera sobre ellas como la memoria sobre la experiencia.','Images processed as matrices. The computer works on them as memory works on experience.']],
+['mon','monumento',2,0.98,3,'draw','writing art sound',['2025','2025'],['Monumento','Monumento'],['Nueve días de escritura ininterrumpida en verso.','Nine days of uninterrupted writing in verse.']],
 ['ruido','el-ruido-y-la-separacion',4,1.36,2,'part','writing sound',['2024','2024'],['El ruido y la separación','El ruido y la separación'],['Ensayo sobre el ruido como patología social.','An essay on noise as social pathology.']],
-['foto','photography',4,1.5,4,'light','art',['2012, en curso','2012, ongoing'],['Fotografía','Photography'],['Fotografía análoga como práctica de atención.','Analog photography as a practice of attention.']],
+['foto','photography',4,1.5,4,'light','art',['2012','2012'],['Fotografía','Photography'],['Fotografía análoga como práctica de atención.','Analog photography as a practice of attention.']],
 ['virg','virgenes-del-metro',2,1.2,2,'fold','data art civic cities',['2024','2024'],['Las Vírgenes del Metro','Las Vírgenes del Metro'],['Mapa interactivo de las obras marianas del Metro de Medellín.','An interactive map of the Marian artworks of the Medellín Metro.']],
 ['symp','sympoietic',4,1.36,3,'grow','art research',['2025','2025'],['Organismo de arte simpoiético','Sympoietic art organism'],['Diez artistas. Cada pieza nueva cita a las que ya existen.','Ten artists. Each new piece cites the ones that already exist.']],
 ['muerte','collage-about-death',3,1.33,2,'light','art research',['2025','2025'],['Un collage sobre la muerte','A collage about death'],['','']],
