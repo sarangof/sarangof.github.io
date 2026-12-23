@@ -100,6 +100,7 @@ body:not(.es) .lang-es-inline { display:none; }
 </style>
 </head>
 <body>
+<script src="../js/lang.js"></script>
 
 <nav>
   <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
@@ -121,8 +122,8 @@ body:not(.es) .lang-es-inline { display:none; }
   <div class="proj-meta">2025 · Santa Fe Institute / CSSS</div>
 
   <div class="proj-tags">
-    <span>art</span>
-    <span>research</span>
+    <span><span class="lang-en-inline">art</span><span class="lang-es-inline">arte</span></span>
+    <span><span class="lang-en-inline">research</span><span class="lang-es-inline">investigación</span></span>
   </div>
 
   <p class="proj-desc lang-en">A group project at the Complex Systems Summer School (CSSS 2025) exploring death from scientific, historical, and artistic perspectives. The project wove together thermodynamic models of aging, immunological cell death, necropolitics, and artistic representation. My contribution centered on the artistic representations: I wrote the section grounding the visual work in readings on irreversibility, funerary rites, cultural evolution, material culture, and the role of laboratory animals in our understanding of mortality — and produced both a hand-drawn illustration created during CSSS to honor a late friend, and a digital collage synthesizing the research.</p>
@@ -192,7 +193,7 @@ body:not(.es) .lang-es-inline { display:none; }
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
-  <span class="lightbox-close">✕ close</span>
+  <span class="lightbox-close">✕ <span class="lang-en-inline">close</span><span class="lang-es-inline">cerrar</span></span>
   <img id="lightbox-img" src="" alt="">
 </div>
 
@@ -205,17 +206,6 @@ document.querySelectorAll('.gallery-item img').forEach(img => {
 });
 </script>
 
-<script>
-if(localStorage.getItem('lang')==='es'){
-  document.body.classList.add('es');
-  document.querySelector('.lang-toggle').textContent='EN';
-}
-document.querySelector('.lang-toggle').addEventListener('click', function(){
-  document.body.classList.toggle('es');
-  this.textContent = document.body.classList.contains('es') ? 'EN' : 'ES';
-  localStorage.setItem('lang', document.body.classList.contains('es') ? 'es' : 'en');
-});
-</script>
 
 </body>
 </html>

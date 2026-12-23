@@ -51,6 +51,7 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 </style>
 </head>
 <body>
+<script src="../js/lang.js"></script>
 <nav>
   <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
   <div class="links">
@@ -68,7 +69,7 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
     <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
     <h1 style="margin-top:20px; font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.8rem); font-weight:400; line-height:1.1; margin-bottom:8px;">NYU Marron / Litmus</h1>
     <div class="proj-meta">2017–2022 · New York University · Marron Institute of Urban Management</div>
-    <div class="proj-tags"><span>research</span><span>data</span><span>policy</span><span>cities</span></div>
+    <div class="proj-tags"><span><span class="lang-en-inline">research</span><span class="lang-es-inline">investigación</span></span><span><span class="lang-en-inline">data</span><span class="lang-es-inline">datos</span></span><span><span class="lang-en-inline">policy</span><span class="lang-es-inline">política pública</span></span><span><span class="lang-en-inline">cities</span><span class="lang-es-inline">ciudades</span></span></div>
     <p class="proj-desc lang-en" style="font-size:0.9rem;">Research scholar and data scientist on Angela Hawken's Litmus team at the Marron Institute, under her supervision and Jonathan Kulick's. Litmus worked with public agencies and the people they serve to develop and rigorously test new ideas for improving the performance of the public sector. My work spanned designing and analyzing randomized control trials, developing dashboards and data tools, building statistical and machine learning models, creating data visualizations and maps, and working directly with agencies on their data collection and management practices. The work touched corrections, prosecution, policing, education, opioid policy, and COVID-19 response across 14 US states and 6 countries. I led or contributed to the data side of every project listed here, always with collaborators.</p>
     <p class="proj-desc lang-es" style="font-size:0.9rem;">Investigadora y científica de datos en el equipo Litmus de Angela Hawken en el Marron Institute, bajo la supervisión de ella y de Jonathan Kulick. Litmus trabajaba con agencias públicas para desarrollar y probar rigurosamente ideas para mejorar el sector público. Mi trabajo abarcó ECAs, dashboards, modelos estadísticos, visualizaciones y trabajo directo con agencias. Correcciones, acusaciones, policía, educación, opioides y COVID-19 en 14 estados de EE.UU. y 6 países. Lideré o contribuí el componente de datos de cada proyecto, siempre con colaboradores.</p>
     <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);line-height:1.7;margin-top:10px;">
@@ -276,10 +277,6 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
     svg.selectAll('circle').data(dots.filter(function(d){return pr([d.lo,d.la])})).join('circle').attr('cx',function(d){return pr([d.lo,d.la])[0]}).attr('cy',function(d){return pr([d.lo,d.la])[1]}).attr('r',2.5).attr('fill',function(d){return C[d.c]}).attr('stroke',dk?'#1a1a1a':'#fff').attr('stroke-width',.7).attr('opacity',.85);
   });
 })();
-</script>
-<script>
-if(localStorage.getItem('lang')==='es'){document.body.classList.add('es');document.querySelector('.lang-toggle').textContent='EN';}
-document.querySelector('.lang-toggle').addEventListener('click',function(){document.body.classList.toggle('es');this.textContent=document.body.classList.contains('es')?'EN':'ES';localStorage.setItem('lang',document.body.classList.contains('es')?'es':'en');});
 </script>
 </body>
 </html>

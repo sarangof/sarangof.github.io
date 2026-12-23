@@ -51,6 +51,7 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 </style>
 </head>
 <body>
+<script src="../js/lang.js"></script>
 
 <nav>
   <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
@@ -65,8 +66,8 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 <div class="proj-head">
   <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
   <h1 style="margin-top:20px;"><span class="lang-en-inline">Photography</span><span class="lang-es-inline">Fotografía</span></h1>
-  <div class="proj-meta">2019 — ongoing</div>
-  <div class="proj-tags"><span>art</span></div>
+  <div class="proj-meta">2019 — <span class="lang-en-inline">ongoing</span><span class="lang-es-inline">en curso</span></div>
+  <div class="proj-tags"><span><span class="lang-en-inline">art</span><span class="lang-es-inline">arte</span></span></div>
   <p class="proj-desc lang-en">Analog photography as attention practice: a way of looking at people, plants, cities, and light that shares the same sensibility as the collage and writing work. The same impulse of making visible what is already there, across different materials.</p>
   <p class="proj-desc lang-es">La fotografía analógica como práctica de atención: una manera de mirar personas, plantas, ciudades y luz que comparte la misma sensibilidad del collage y la escritura. El mismo impulso de hacer visible lo que ya está ahí, en distintos materiales.</p>
 </div>
@@ -215,7 +216,7 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 <footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
-  <span class="lightbox-close">✕ close</span>
+  <span class="lightbox-close">✕ <span class="lang-en-inline">close</span><span class="lang-es-inline">cerrar</span></span>
   <img id="lightbox-img" src="" alt="">
 </div>
 
@@ -228,17 +229,6 @@ document.querySelectorAll('.gallery-item img').forEach(img => {
 });
 </script>
 
-<script>
-if(localStorage.getItem('lang')==='es'){
-  document.body.classList.add('es');
-  document.querySelector('.lang-toggle').textContent='EN';
-}
-document.querySelector('.lang-toggle').addEventListener('click', function(){
-  document.body.classList.toggle('es');
-  this.textContent = document.body.classList.contains('es') ? 'EN' : 'ES';
-  localStorage.setItem('lang', document.body.classList.contains('es') ? 'es' : 'en');
-});
-</script>
 
 </body>
 </html>

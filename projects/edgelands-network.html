@@ -91,9 +91,11 @@ body.es .lang-es { display:block; }
 body.es .lang-es-inline { display:inline; }
 body.es .lang-en-inline { display:none; }
 body:not(.es) .lang-es-inline { display:none; }
+@media (max-width:768px) { .net-grid { grid-template-columns:1fr !important; } .net-grid img { max-width:100% !important; } }
 </style>
 </head>
 <body>
+<script src="../js/lang.js"></script>
 
 <nav>
   <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
@@ -110,13 +112,13 @@ body:not(.es) .lang-es-inline { display:none; }
 <div class="proj-head">
   <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
 
-  <h1 style="margin-top:20px;">Edgelands Network Visualization</h1>
+  <h1 style="margin-top:20px;"><span class="lang-en-inline">Edgelands Network Visualization</span><span class="lang-es-inline">Visualización de la red Edgelands</span></h1>
 
   <div class="proj-meta">2024–2026 · Edgelands Institute</div>
 
   <div class="proj-tags">
-    <span>data</span>
-    <span>research</span>
+    <span><span class="lang-en-inline">data</span><span class="lang-es-inline">datos</span></span>
+    <span><span class="lang-en-inline">research</span><span class="lang-es-inline">investigación</span></span>
   </div>
 
   <p class="proj-desc lang-en">A visualization of the Edgelands network: not only to allow people to see the network and how it relates to them, but to act as a directory for finding people based on expertise and location. At its heart, Edgelands is a collective of individuals who have come together to form a community. Everything has been possible because of the people. As the institute pops down, one of the challenges is to ensure that these connections endure. The Network team reflected on how to keep the network alive by creating a space where people can exchange information, knowledge, and ideas, considering that a key element of this space is about people's willingness to share with others. The design process itself raised questions fundamental to Edgelands and its pop-down: how do we guarantee the privacy of people and their data? Can this be a 'harmless' type of surveillance? How can this be a way to strengthen our common grounds?</p>
@@ -132,7 +134,15 @@ body:not(.es) .lang-es-inline { display:none; }
     <strong style="color:var(--text); font-weight:400;">Dario Rodighiero</strong> &amp;
     <strong style="color:var(--text); font-weight:400;">Laura García Vargas</strong> · Edgelands Institute
   </div>
+  <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:12px;">
+    <a class="ext-link" style="border-color:currentColor;" href="https://edgelands.institute/network.html" target="_blank"><span class="lang-en-inline">Enter the network</span><span class="lang-es-inline">Entrar a la red</span> ↗</a>
+    <a class="ext-link" style="border-color:currentColor;" href="https://edgelands.institute/institute/networks-future.html" target="_blank">Networks and The Future, <span class="lang-en-inline">essay</span><span class="lang-es-inline">ensayo en inglés</span> ↗</a>
+  </div>
 </div>
+
+<!-- TODO Sara: video of the network running. Put it at videos/edgelands-network.mp4 and uncomment:
+<div class="gallery-sec"><video src="../videos/edgelands-network.mp4" controls muted playsinline style="width:100%; max-width:1100px; display:block;"></video></div>
+-->
 
 <hr class="sep">
 
@@ -140,7 +150,7 @@ body:not(.es) .lang-es-inline { display:none; }
 <div class="gallery-sec" style="padding-top:16px; padding-bottom:16px;">
   <div class="gallery-label"><span class="lang-en-inline">Networks and imagination</span><span class="lang-es-inline">Redes e imaginación</span></div>
 
-  <div style="display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start;">
+  <div style="display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start;" class="net-grid">
 
     <div class="gallery-item">
       <img src="../images/edgelands-network/preview_network.jpg" alt="Edgelands Network Visualization" style="max-width:600px;">
@@ -154,7 +164,7 @@ body:not(.es) .lang-es-inline { display:none; }
       <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">We are currently (and yet again?) at the edge of humanity, asking what it means to be human, through an accelerating amount of contrast tests, through as many simultaneous lenses as there have ever been, and through increasing fragmentation, which takes humanity to a limit where we ask: what is the most irreducible human feature? All of this happens in forms and speeds that make this boundary impossible to keep track of.</p>
       <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Images are gateways towards expansion because they live at the boundary of experience (giving imagination its name). Maybe approaching networks through image thinking can give us a glimpse to understanding our current moment.</p>
       <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">This way, the concept that is today helping us portray our Edgelands experience, which is also so far the most natural language for Complexity (and Complexity thinking is a possible antidote to the multiple fallbacks of our era), is also at the center of what is threatening us, or at least challenging us at the edges of our experience.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Creating this network representation with Dario and Laura made me wonder, of course, about common grounds, which are the opposite of this seemingly unavoidable fragmentation, and the questions posited by our collages resonate: How to use the network to go beyond the network? How to bring this network to life?</p>
+      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Creating this network representation with Dario and Laura made me wonder, of course, about common grounds, which are the opposite of this seemingly unavoidable fragmentation, and the questions posited by our colleagues resonate: How to use the network to go beyond the network? How to bring this network to life?</p>
 
       <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text);">Avancemos por lo obvio: las redes son representaciones, o al menos se parecen, o pueden ser imaginadas, como tejidos. Las redes son (representaciones de) configuraciones para que la información viaje, mute y evolucione; posiblemente transformando las redes mismas junto con el viaje de dicha información. Lo que me gusta de cómo las redes se parecen a las telas es que las telas se sostienen a sí mismas, y sirven para sostener otras entidades.</p>
       <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Imagino la vida misma como una red, un mantel donde los recién nacidos son puntadas nuevas añadidas al centro; la tela regenerándose en el medio. Y a medida que envejecemos nos alejamos de él, aún rodeados de otros, como seres sociales que somos. Los ancianos viven en el borde. A veces una muerte trágica deshará una puntada en algún lugar entre el centro y el borde. En un enfoque generoso, los que parten alimentan el sustrato que implícitamente sostiene dicha red. Desde una perspectiva nihilista, desaparecen en el vacío. La realidad (?) probablemente está en algún punto intermedio.</p>
@@ -163,7 +173,7 @@ body:not(.es) .lang-es-inline { display:none; }
       <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Estamos actualmente (¿y otra vez?) al borde de la humanidad, preguntándonos qué significa ser humano, a través de una cantidad acelerada de pruebas de contraste, a través de tantos lentes simultáneos como nunca antes ha habido, y a través de una fragmentación creciente, que lleva a la humanidad a un límite donde preguntamos: ¿cuál es la característica humana más irreducible? Todo esto sucede en formas y velocidades que hacen imposible seguirle el rastro a este borde.</p>
       <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Las imágenes son puertas hacia la expansión porque viven en el borde de la experiencia (dándole a la imaginación su nombre). Quizás acercarse a las redes a través del pensamiento en imágenes pueda darnos un atisbo para entender nuestro momento actual.</p>
       <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">De esta manera, el concepto que hoy nos ayuda a retratar nuestra experiencia Edgelands, que es también hasta ahora el lenguaje más natural para la Complejidad (y el pensamiento de Complejidad es un posible antídoto para las múltiples recaídas de nuestra era), está también en el centro de lo que nos amenaza, o al menos nos desafía en los bordes de nuestra experiencia.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Crear esta representación de red con Dario y Laura me hizo preguntarme, por supuesto, sobre los terrenos comunes, que son lo opuesto a esta fragmentación aparentemente inevitable, y las preguntas planteadas por nuestros collages resuenan: ¿Cómo usar la red para ir más allá de la red? ¿Cómo traer esta red a la vida?</p>
+      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Crear esta representación de red con Dario y Laura me hizo preguntarme, por supuesto, sobre los terrenos comunes, que son lo opuesto a esta fragmentación aparentemente inevitable, y las preguntas planteadas por nuestras y nuestros colegas resuenan: ¿Cómo usar la red para ir más allá de la red? ¿Cómo traer esta red a la vida?</p>
     </div>
 
   </div>
@@ -175,7 +185,7 @@ body:not(.es) .lang-es-inline { display:none; }
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
-  <span class="lightbox-close">✕ close</span>
+  <span class="lightbox-close">✕ <span class="lang-en-inline">close</span><span class="lang-es-inline">cerrar</span></span>
   <img id="lightbox-img" src="" alt="">
 </div>
 
@@ -188,17 +198,6 @@ document.querySelectorAll('.gallery-item img').forEach(img => {
 });
 </script>
 
-<script>
-if(localStorage.getItem('lang')==='es'){
-  document.body.classList.add('es');
-  document.querySelector('.lang-toggle').textContent='EN';
-}
-document.querySelector('.lang-toggle').addEventListener('click', function(){
-  document.body.classList.toggle('es');
-  this.textContent = document.body.classList.contains('es') ? 'EN' : 'ES';
-  localStorage.setItem('lang', document.body.classList.contains('es') ? 'es' : 'en');
-});
-</script>
 
 </body>
 </html>

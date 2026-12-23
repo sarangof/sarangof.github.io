@@ -47,6 +47,7 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 </style>
 </head>
 <body>
+<script src="../js/lang.js"></script>
 <nav>
   <a href="../index.html" class="name" style="color:var(--text)">Sara Arango Franco</a>
   <div class="links">
@@ -59,9 +60,9 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 
 <div class="proj-head" style="padding:72px 28px 16px;">
     <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
-    <h1 style="margin-top:20px;">The Shape Compactness of Urban Footprints</h1>
+    <h1 style="margin-top:20px;"><span class="lang-en-inline">The Shape Compactness of Urban Footprints</span><span class="lang-es-inline">Compacidad de huellas urbanas</span></h1>
     <div class="proj-meta">2018 · NYU Marron Institute · Progress in Planning, Vol. 139</div>
-    <div class="proj-tags"><span>research</span><span>data</span><span>cities</span><span>policy</span></div>
+    <div class="proj-tags"><span><span class="lang-en-inline">research</span><span class="lang-es-inline">investigación</span></span><span><span class="lang-en-inline">data</span><span class="lang-es-inline">datos</span></span><span><span class="lang-en-inline">cities</span><span class="lang-es-inline">ciudades</span></span><span><span class="lang-en-inline">policy</span><span class="lang-es-inline">política pública</span></span></div>
     <p class="proj-desc lang-en">Urban population density has featured in a large body of literature on the Compact City paradigm as the key compactness attribute of cities, yet the shape compactness of urban footprints has hardly deserved a mention. This paper seeks to correct that. Both population density and shape compactness help determine the average travel distances in cities, and hence affect their energy consumption and their greenhouse gas emissions. They also affect the length of infrastructure lines and the length of commutes. We review the literature on the Compact City Paradigm with a special focus on the relationship between urban form and climate change, and focus on twelve physical attributes of cities that make them more or less compact. We define a set of metrics for measuring shape compactness, then use them to measure urban footprints obtained from satellite imagery in a stratified global sample of 200 cities across three time periods: 1990, 2000, and 2014.</p>
     <p class="proj-desc lang-es">La densidad poblacional urbana ha sido central en la literatura sobre la Ciudad Compacta, pero la compacidad de forma de las huellas urbanas apenas se ha mencionado. Este artículo busca corregir eso. Tanto la densidad como la compacidad de forma determinan las distancias promedio de viaje en las ciudades, afectando su consumo energético y emisiones de gases de efecto invernadero. Definimos métricas de compacidad de forma y las usamos para medir huellas urbanas de imágenes satelitales en una muestra global estratificada de 200 ciudades en tres periodos: 1990, 2000 y 2014.</p>
     <div class="collaborators">
@@ -108,15 +109,11 @@ footer{padding:16px 28px;display:flex;justify-content:space-between;font-family:
 <footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
-  <span class="lightbox-close">✕ close</span>
+  <span class="lightbox-close">✕ <span class="lang-en-inline">close</span><span class="lang-es-inline">cerrar</span></span>
   <img id="lightbox-img" src="" alt="">
 </div>
 <script>
 document.querySelectorAll('.gallery-item img').forEach(img=>{img.addEventListener('click',()=>{document.getElementById('lightbox-img').src=img.src;document.getElementById('lightbox').classList.add('active');});});
-</script>
-<script>
-if(localStorage.getItem('lang')==='es'){document.body.classList.add('es');document.querySelector('.lang-toggle').textContent='EN';}
-document.querySelector('.lang-toggle').addEventListener('click',function(){document.body.classList.toggle('es');this.textContent=document.body.classList.contains('es')?'EN':'ES';localStorage.setItem('lang',document.body.classList.contains('es')?'es':'en');});
 </script>
 </body>
 </html>
