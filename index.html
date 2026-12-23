@@ -116,7 +116,7 @@ for(const o of P){const a=o.el=document.createElement('a');a.className='t'+(o.w>
 /* mosaic: twelve narrow columns, works of many widths. Each visit starts from a different order
    and keeps the arrangement that leaves the least empty space. The network video always opens it. */
 const SEED=1+Math.random()*2147483000|0;
-function lay(){const W=mos.clientWidth,n=Math.max(6,Math.round(W/76)),g=W>720?18:12,gy=W>720?26:20,cw=(W-g*(n-1))/n;if(!W)return;
+function lay(){const W=mos.clientWidth,n=W>640?Math.min(24,Math.max(12,Math.round(W/64))):6,g=W>720?18:12,gy=W>720?26:20,cw=(W-g*(n-1))/n;if(!W)return;
  const L=P.filter(o=>!filter||o.tags.includes(filter)),few=L.length<6;
  for(const o of L){o.s=Math.min(n,o.w+(few&&o.w<6?1:0));o.wd=cw*o.s+g*(o.s-1);o.el.style.width=o.wd+'px';o.pic.style.height=o.wd/o.r+'px'}
  for(const o of L)o.h=o.pic.offsetHeight+o.cap.offsetHeight;
