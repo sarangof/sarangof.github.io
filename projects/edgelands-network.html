@@ -92,6 +92,31 @@ body.es .lang-es-inline { display:inline; }
 body.es .lang-en-inline { display:none; }
 body:not(.es) .lang-es-inline { display:none; }
 @media (max-width:768px) { .net-grid { grid-template-columns:1fr !important; } .net-grid img { max-width:100% !important; } }
+
+/* network page layout */
+.net-head { padding:72px 28px 40px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.net-head h1 { font-family:var(--serif); font-size:clamp(1.8rem,4vw,2.8rem); font-weight:400; line-height:1.1; margin:20px 0 8px; }
+.net-head .proj-meta { margin-bottom:16px; }
+.net-head .proj-desc { margin-bottom:20px; }
+.net-links { display:flex; gap:12px 20px; flex-wrap:wrap; align-items:center; }
+.net-links .enter { font-size:0.95rem; background:var(--text); color:var(--bg); padding:8px 18px; }
+.net-links .enter:hover { background:var(--accent); color:#fff; }
+.net-links .ext-link { border-color:currentColor; }
+.net-body { padding:0 28px 48px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; scroll-margin-top:60px; }
+.paper { position:relative; }
+.paper a { display:block; background:#fff; }
+.paper img { width:100%; height:auto; display:block; }
+.paper .cap { font-family:var(--mono); font-size:0.62rem; color:var(--muted); margin-top:8px; }
+.trad { margin-top:28px; font-size:0.95rem; line-height:1.65; }
+.trad h2 { font-family:var(--serif); font-weight:400; font-size:1.5rem; margin-bottom:10px; }
+.trad p + p { margin-top:12px; }
+body:not(.es) .side { position:sticky; top:64px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:768px) {
+  .net-head, .net-body { grid-template-columns:minmax(0,1fr); gap:24px; padding-left:16px; padding-right:16px; }
+  .net-body .side { order:-1; } body.es .net-body .side { order:0; }
+  body:not(.es) .side { position:static; }
+}
 </style>
 </head>
 <body>
@@ -109,84 +134,57 @@ body:not(.es) .lang-es-inline { display:none; }
 </nav>
 
 <!-- HEADER -->
-<div class="proj-head">
-  <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
-
-  <h1 style="margin-top:20px;"><span class="lang-en-inline">Edgelands Network Visualization</span><span class="lang-es-inline">Visualización de la red Edgelands</span></h1>
-
-  <div class="proj-meta">2024–2026 · Edgelands Institute</div>
-
-  <div class="proj-tags">
-    <span><span class="lang-en-inline">data</span><span class="lang-es-inline">datos</span></span>
-    <span><span class="lang-en-inline">research</span><span class="lang-es-inline">investigación</span></span>
-  </div>
-
+<header class="net-head">
+  <div>
+    <a href="../index.html#work" class="back">← <span class="lang-en-inline">Back to work</span><span class="lang-es-inline">Volver</span></a>
+    <h1><span class="lang-en-inline">Edgelands Network Visualization</span><span class="lang-es-inline">Visualización de la red Edgelands</span></h1>
+    <p class="proj-meta">2024–2026 · Edgelands Institute · <span class="lang-en-inline">with</span><span class="lang-es-inline">con</span> Dario Rodighiero <span class="lang-en-inline">and</span><span class="lang-es-inline">y</span> Laura García Vargas</p>
   <p class="proj-desc lang-en">A visualization of the Edgelands network: not only to allow people to see the network and how it relates to them, but to act as a directory for finding people based on expertise and location. At its heart, Edgelands is a collective of individuals who have come together to form a community. Everything has been possible because of the people. As the institute pops down, one of the challenges is to ensure that these connections endure. The Network team reflected on how to keep the network alive by creating a space where people can exchange information, knowledge, and ideas, considering that a key element of this space is about people's willingness to share with others. The design process itself raised questions fundamental to Edgelands and its pop-down: how do we guarantee the privacy of people and their data? Can this be a 'harmless' type of surveillance? How can this be a way to strengthen our common grounds?</p>
   <p class="proj-desc lang-es">Una visualización de la red Edgelands: no solo para permitir que las personas vean la red y cómo se relaciona con ellas, sino para funcionar como un directorio para encontrar personas según su experticia y ubicación. En su esencia, Edgelands es un colectivo de individuos que se unieron para formar una comunidad. Todo ha sido posible gracias a las personas. A medida que el instituto se cierra, uno de los desafíos es asegurar que estas conexiones perduren. El equipo de Red reflexionó sobre cómo mantener la red viva creando un espacio donde las personas puedan intercambiar información, conocimiento e ideas, considerando que un elemento clave de este espacio es la disposición de las personas a compartir con otros. El proceso de diseño en sí planteó preguntas fundamentales para Edgelands y su proceso de cierre: ¿cómo garantizamos la privacidad de las personas y sus datos? ¿Puede esto ser un tipo de vigilancia 'inofensiva'? ¿Cómo puede esto ser una manera de fortalecer nuestros terrenos comunes?</p>
-</div>
-
-<hr class="sep">
-
-<!-- COLLABORATORS -->
-<div class="gallery-sec" style="padding-top:12px; padding-bottom:12px;">
-  <div style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); line-height:1.7;">
-    <span class="lang-en-inline">With</span><span class="lang-es-inline">Con</span>
-    <strong style="color:var(--text); font-weight:400;">Dario Rodighiero</strong> &amp;
-    <strong style="color:var(--text); font-weight:400;">Laura García Vargas</strong> · Edgelands Institute
+    <p class="net-links">
+      <a class="enter" href="https://edgelands.institute/network.html" target="_blank"><span class="lang-en-inline">Enter the network</span><span class="lang-es-inline">Entrar a la red</span> ↗</a>
+      <a class="ext-link" href="https://edgelands.institute/institute/networks-future.html" target="_blank">Networks and The Future, <span class="lang-en-inline">essay</span><span class="lang-es-inline">ensayo en inglés</span> ↗</a>
+    </p>
   </div>
-  <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center; margin-top:14px;">
-    <a style="font-size:0.95rem; background:var(--text); color:var(--bg); padding:8px 18px;" href="https://edgelands.institute/network.html" target="_blank"><span class="lang-en-inline">Enter the network</span><span class="lang-es-inline">Entrar a la red</span> ↗</a>
-    <a class="ext-link" style="border-color:currentColor;" href="https://edgelands.institute/institute/networks-future.html" target="_blank">Networks and The Future, <span class="lang-en-inline">essay</span><span class="lang-es-inline">ensayo en inglés</span> ↗</a>
-  </div>
-</div>
+  <div class="gallery-item"><img src="../images/edgelands-network/preview_network.jpg" alt="Edgelands Network Visualization"></div>
+</header>
 
-<!-- VIDEO -->
-<div class="gallery-sec" style="padding-top:4px;">
-  <video src="../videos/edgelands-network.mp4" poster="../images/edgelands-network/video-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%; max-width:1000px; display:block; background:#000;"></video>
+<!-- TEXT + VIDEO -->
+<section class="net-body" id="text">
+  <div class="paper">
+    <a href="../images/edgelands-network/networks-and-imagination-newspaper.png" target="_blank">
+      <img src="../images/edgelands-network/networks-and-imagination-newspaper.png" alt="Networks and Imagination, by Sara Arango Franco, as printed in the Edgelands newspaper" width="1640" height="3291">
+    </a>
+    <p class="cap"><span class="lang-en-inline">Networks and Imagination, in the Edgelands newspaper, 2026. Click to enlarge.</span><span class="lang-es-inline">Networks and Imagination, en el periódico de Edgelands, 2026. Clic para ampliar.</span></p>
+    <!-- same text for screen readers in English; the printed page is the visible version -->
+    <div class="lang-en"><div class="sr" lang="en">
+      <p>Let's move through the obvious: networks are representations, or at least resemble, or can be pictured, by knitting. Networks are (representations of) configurations for information to travel, mutate and evolve; possibly transforming the networks themselves along with the journey of such information. What I like about how networks resemble fabrics is that fabrics hold themselves, and serve to hold other entities.</p>
+      <p>I picture life itself as a network, a tablecloth where newborns are new stitches added to the center; the cloth regenerating at the middle. And as we get older we move farther from it, still surrounded by others, as social beings that we are. Elders live at the boundary. Sometimes a tragic death will undo a stitch somewhere between the center and the edge. In a generous approach, departed ones feed the substrate that implicitly sustains such network. From a nihilist perspective, they disappear into the vacuum. Reality (?) is likely somewhere in between.</p>
+      <p>The image of a knitted fabric also brings about the image of traces.<br>Traces themselves evoke projections, collapsing of realities into simpler objects.<br>Probing.<br>Fishing nets for perspectives.</p>
+      <p>Here's an ethical conundrum: I made use of a semantic network, a probabilistic network, to aid the technical development of the visualization of the Edgelands community and network. I am not happy about the sociopolitical implications of my current relationship with AI. The way we think is under threat of a greater homogenization. Will most of human thinking turn into shallow, frequentist associations based on mere proximity in probabilistic semantic networks?</p>
+      <p>We are currently (and yet again?) at the edge of humanity, asking what it means to be human, through an accelerating amount of contrast tests, through as many simultaneous lenses as there have ever been, and through increasing fragmentation, which takes humanity to a limit where we ask: what is the most irreducible human feature? All of this happens in forms and speeds that make this boundary impossible to keep track of.</p>
+      <p>Images are gateways towards expansion because they live at the boundary of experience (giving imagination its name). Maybe approaching networks through image thinking can give us a glimpse to understanding our current moment.</p>
+      <p>This way, the concept that is today helping us portray our Edgelands experience, which is also so far the most natural language for Complexity (and Complexity thinking is a possible antidote to the multiple fallbacks of our era), is also at the center of what is threatening us, or at least challenging us at the edges of our experience.</p>
+      <p>Creating this network representation with Dario and Laura made me wonder, of course, about common grounds, which are the opposite of this seemingly unavoidable fragmentation, and the questions posited by our collages resonate: How to use the network to go beyond the network? How to bring this network to life?</p>
+    </div></div>
+  </div>
+  <div class="side">
+  <video src="../videos/edgelands-network.mp4" poster="../images/edgelands-network/video-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%; display:block; background:#000;"></video>
   <p class="lang-en" style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); margin-top:8px;">Interactive version, moved with the hands. Pointing at a node shows who it is.</p>
   <p class="lang-es" style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); margin-top:8px;">Versión interactiva, que se mueve con las manos. Al señalar un nodo aparece quién es.</p>
-</div>
-
-<hr class="sep">
-
-<!-- IMAGE + TEXT -->
-<div id="text" class="gallery-sec" style="padding-top:16px; padding-bottom:16px;">
-  <div class="gallery-label"><span class="lang-en-inline">Networks and imagination</span><span class="lang-es-inline">Redes e imaginación</span></div>
-
-  <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:start;" class="net-grid">
-
-    <div style="max-width:600px;">
-      <a href="../images/edgelands-network/networks-and-imagination-newspaper.png" target="_blank" style="display:block; border:1px solid var(--line); background:#fff;">
-        <img src="../images/edgelands-network/networks-and-imagination-newspaper.png" alt="Networks and Imagination, by Sara Arango Franco, as printed in the Edgelands newspaper" loading="lazy" width="1640" height="3291" style="width:100%; height:auto; display:block;">
-      </a>
-      <p style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); margin:8px 0 20px;"><span class="lang-en-inline">As printed in the Edgelands newspaper, 2026. Click to enlarge.</span><span class="lang-es-inline">Como salió impreso en el periódico de Edgelands, 2026. Clic para ampliar.</span></p>
-      <div class="gallery-item"><img src="../images/edgelands-network/preview_network.jpg" alt="Edgelands Network Visualization"></div>
+    <div class="lang-es trad" lang="es">
+      <h2>Redes e imaginación</h2>
+      <p>Avancemos por lo obvio: las redes son representaciones, o al menos se parecen, o pueden ser imaginadas, como tejidos. Las redes son (representaciones de) configuraciones para que la información viaje, mute y evolucione; posiblemente transformando las redes mismas junto con el viaje de dicha información. Lo que me gusta de cómo las redes se parecen a las telas es que las telas se sostienen a sí mismas, y sirven para sostener otras entidades.</p>
+      <p>Imagino la vida misma como una red, un mantel donde los recién nacidos son puntadas nuevas añadidas al centro; la tela regenerándose en el medio. Y a medida que envejecemos nos alejamos de él, aún rodeados de otros, como seres sociales que somos. Los ancianos viven en el borde. A veces una muerte trágica deshará una puntada en algún lugar entre el centro y el borde. En un enfoque generoso, los que parten alimentan el sustrato que implícitamente sostiene dicha red. Desde una perspectiva nihilista, desaparecen en el vacío. La realidad (?) probablemente está en algún punto intermedio.</p>
+      <p>La imagen de una tela tejida también trae consigo la imagen de trazas.<br>Las trazas mismas evocan proyecciones, colapsos de realidades en objetos más simples.<br>Sondear.<br>Redes de pesca para perspectivas.</p>
+      <p>Un dilema ético: hice uso de una red semántica, una red probabilística, para ayudar en el desarrollo técnico de la visualización de la comunidad y red de Edgelands. No estoy contenta con las implicaciones sociopolíticas de mi relación actual con la IA. La forma en que pensamos está bajo amenaza de una mayor homogeneización. ¿Se convertirá la mayor parte del pensamiento humano en asociaciones superficiales y frecuentistas basadas en mera proximidad en redes semánticas probabilísticas?</p>
+      <p>Estamos actualmente (¿y otra vez?) al borde de la humanidad, preguntándonos qué significa ser humano, a través de una cantidad acelerada de pruebas de contraste, a través de tantos lentes simultáneos como nunca antes ha habido, y a través de una fragmentación creciente, que lleva a la humanidad a un límite donde preguntamos: ¿cuál es la característica humana más irreducible? Todo esto sucede en formas y velocidades que hacen imposible seguirle el rastro a este borde.</p>
+      <p>Las imágenes son puertas hacia la expansión porque viven en el borde de la experiencia (dándole a la imaginación su nombre). Quizás acercarse a las redes a través del pensamiento en imágenes pueda darnos un atisbo para entender nuestro momento actual.</p>
+      <p>De esta manera, el concepto que hoy nos ayuda a retratar nuestra experiencia Edgelands, que es también hasta ahora el lenguaje más natural para la Complejidad (y el pensamiento de Complejidad es un posible antídoto para las múltiples recaídas de nuestra era), está también en el centro de lo que nos amenaza, o al menos nos desafía en los bordes de nuestra experiencia.</p>
+      <p>Crear esta representación de red con Dario y Laura me hizo preguntarme, por supuesto, sobre los terrenos comunes, que son lo opuesto a esta fragmentación aparentemente inevitable, y las preguntas planteadas por nuestros collages resuenan: ¿Cómo usar la red para ir más allá de la red? ¿Cómo traer esta red a la vida?</p>
     </div>
-
-    <div>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text);">Let's move through the obvious: networks are representations, or at least resemble, or can be pictured, by knitting. Networks are (representations of) configurations for information to travel, mutate and evolve; possibly transforming the networks themselves along with the journey of such information. What I like about how networks resemble fabrics is that fabrics hold themselves, and serve to hold other entities.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">I picture life itself as a network, a tablecloth where newborns are new stitches added to the center; the cloth regenerating at the middle. And as we get older we move farther from it, still surrounded by others, as social beings that we are. Elders live at the boundary. Sometimes a tragic death will undo a stitch somewhere between the center and the edge. In a generous approach, departed ones feed the substrate that implicitly sustains such network. From a nihilist perspective, they disappear into the vacuum. Reality (?) is likely somewhere in between.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">The image of a knitted fabric also brings about the image of traces.<br>Traces themselves evoke projections, collapsing of realities into simpler objects.<br>Probing.<br>Fishing nets for perspectives.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:20px;">Here's an ethical conundrum: I made use of a semantic network, a probabilistic network, to aid the technical development of the visualization of the Edgelands community and network. I am not happy about the sociopolitical implications of my current relationship with AI. The way we think is under threat of a greater homogenization. Will most of human thinking turn into shallow, frequentist associations based on mere proximity in probabilistic semantic networks?</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">We are currently (and yet again?) at the edge of humanity, asking what it means to be human, through an accelerating amount of contrast tests, through as many simultaneous lenses as there have ever been, and through increasing fragmentation, which takes humanity to a limit where we ask: what is the most irreducible human feature? All of this happens in forms and speeds that make this boundary impossible to keep track of.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Images are gateways towards expansion because they live at the boundary of experience (giving imagination its name). Maybe approaching networks through image thinking can give us a glimpse to understanding our current moment.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">This way, the concept that is today helping us portray our Edgelands experience, which is also so far the most natural language for Complexity (and Complexity thinking is a possible antidote to the multiple fallbacks of our era), is also at the center of what is threatening us, or at least challenging us at the edges of our experience.</p>
-      <p class="lang-en" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Creating this network representation with Dario and Laura made me wonder, of course, about common grounds, which are the opposite of this seemingly unavoidable fragmentation, and the questions posited by our collages resonate: How to use the network to go beyond the network? How to bring this network to life?</p>
-
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text);">Avancemos por lo obvio: las redes son representaciones, o al menos se parecen, o pueden ser imaginadas, como tejidos. Las redes son (representaciones de) configuraciones para que la información viaje, mute y evolucione; posiblemente transformando las redes mismas junto con el viaje de dicha información. Lo que me gusta de cómo las redes se parecen a las telas es que las telas se sostienen a sí mismas, y sirven para sostener otras entidades.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Imagino la vida misma como una red, un mantel donde los recién nacidos son puntadas nuevas añadidas al centro; la tela regenerándose en el medio. Y a medida que envejecemos nos alejamos de él, aún rodeados de otros, como seres sociales que somos. Los ancianos viven en el borde. A veces una muerte trágica deshará una puntada en algún lugar entre el centro y el borde. En un enfoque generoso, los que parten alimentan el sustrato que implícitamente sostiene dicha red. Desde una perspectiva nihilista, desaparecen en el vacío. La realidad (?) probablemente está en algún punto intermedio.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">La imagen de una tela tejida también trae consigo la imagen de trazas.<br>Las trazas mismas evocan proyecciones, colapsos de realidades en objetos más simples.<br>Sondear.<br>Redes de pesca para perspectivas.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:20px;">Un dilema ético: hice uso de una red semántica, una red probabilística, para ayudar en el desarrollo técnico de la visualización de la comunidad y red de Edgelands. No estoy contenta con las implicaciones sociopolíticas de mi relación actual con la IA. La forma en que pensamos está bajo amenaza de una mayor homogeneización. ¿Se convertirá la mayor parte del pensamiento humano en asociaciones superficiales y frecuentistas basadas en mera proximidad en redes semánticas probabilísticas?</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Estamos actualmente (¿y otra vez?) al borde de la humanidad, preguntándonos qué significa ser humano, a través de una cantidad acelerada de pruebas de contraste, a través de tantos lentes simultáneos como nunca antes ha habido, y a través de una fragmentación creciente, que lleva a la humanidad a un límite donde preguntamos: ¿cuál es la característica humana más irreducible? Todo esto sucede en formas y velocidades que hacen imposible seguirle el rastro a este borde.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Las imágenes son puertas hacia la expansión porque viven en el borde de la experiencia (dándole a la imaginación su nombre). Quizás acercarse a las redes a través del pensamiento en imágenes pueda darnos un atisbo para entender nuestro momento actual.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">De esta manera, el concepto que hoy nos ayuda a retratar nuestra experiencia Edgelands, que es también hasta ahora el lenguaje más natural para la Complejidad (y el pensamiento de Complejidad es un posible antídoto para las múltiples recaídas de nuestra era), está también en el centro de lo que nos amenaza, o al menos nos desafía en los bordes de nuestra experiencia.</p>
-      <p class="lang-es" style="font-size:0.88rem; line-height:1.6; color:var(--text); margin-top:12px;">Crear esta representación de red con Dario y Laura me hizo preguntarme, por supuesto, sobre los terrenos comunes, que son lo opuesto a esta fragmentación aparentemente inevitable, y las preguntas planteadas por nuestros collages resuenan: ¿Cómo usar la red para ir más allá de la red? ¿Cómo traer esta red a la vida?</p>
-    </div>
-
   </div>
-</div>
-
-<hr class="sep">
+</section>
 
 <footer><span>© 2026 Sara Arango Franco</span><span>Medellín</span></footer>
 
