@@ -1,51 +1,39 @@
-# Allow search engines to index the site
+# Search engines (Google, Bing and others) are welcome
 User-agent: *
 Allow: /
 
-# Block AI training crawlers
+# AI crawlers and assistants are not
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ChatGPT-User
-Disallow: /
-
 User-agent: OAI-SearchBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
+User-agent: Claude-User
+User-agent: Claude-SearchBot
 User-agent: Claude-Web
-Disallow: /
-
 User-agent: anthropic-ai
-Disallow: /
-
 User-agent: Google-Extended
-Disallow: /
-
+User-agent: Google-CloudVertexBot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
 User-agent: PerplexityBot
-Disallow: /
-
+User-agent: Perplexity-User
 User-agent: CCBot
-Disallow: /
-
 User-agent: cohere-ai
-Disallow: /
-
+User-agent: cohere-training-data-crawler
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
 User-agent: FacebookBot
-Disallow: /
-
 User-agent: Bytespider
-Disallow: /
-
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
 User-agent: ImagesiftBot
-Disallow: /
-
 User-agent: Omgilibot
-Disallow: /
-
+User-agent: omgili
 User-agent: Diffbot
+User-agent: Timpibot
+User-agent: PanguBot
+User-agent: AI2Bot
 Disallow: /
 
 Sitemap: https://sarangof.com/sitemap.xml
