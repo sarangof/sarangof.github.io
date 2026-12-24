@@ -1,0 +1,20 @@
+/* Site colors. Change them here: --band is the yellow at the top of every page, --blue is the Ruido y Señal blue. */
+:root { --band:#FFDE0A; --blue:#2536A8; }
+
+/* Project pages and CV: yellow top, white below */
+.sub { --bg:#fff; --muted:#5B5866; }
+.sub nav { background:var(--band); border-bottom:0; }
+.sub nav .name { color:var(--blue) !important; }
+.sub nav .links a, .sub nav .links button { color:#191512; }
+.sub { overflow-x:clip; }
+/* The yellow reaches from the top of the page to just under the title */
+.sub .band { isolation:isolate; }
+.sub .band h1 { position:relative; margin-bottom:44px !important; }
+.sub .band h1::after { content:""; position:absolute; z-index:-1; inset:0 0 -22px; background:var(--band); box-shadow:0 0 0 200vmax var(--band); clip-path:inset(-200vmax -200vmax 0 -200vmax); }
+.sub .band h1 em { color:var(--blue); }
+.sub .band .back { color:#3D3A45; }
+@media (max-width:600px) {
+  .sub nav { flex-wrap:wrap; gap:0 16px; }
+  .sub nav .name { white-space:nowrap; width:100%; }
+  .sub .band { padding-top:96px !important; }
+}

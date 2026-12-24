@@ -7,37 +7,39 @@
 <link rel="canonical" href="https://sarangof.com/">
 <meta name="author" content="Sara Arango Franco">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
 <style>
-:root{color-scheme:light;--ink:#191512;--mut:#5b5866;--red:#c8202f;--blue:#2536a8;--g:clamp(16px,2.4vw,36px);--se:Newsreader,Georgia,serif}
+:root{color-scheme:light;--ink:#191512;--mut:#5b5866;--g:clamp(16px,2.4vw,36px);--se:Newsreader,Georgia,serif}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:#dfe5fa;color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+body{background:#fff;color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 body.es .en,body:not(.es) .es{display:none}
 header{padding:8px var(--g) 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(32px,4.5vw,72px);align-items:center}
 nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end}h1{white-space:nowrap}
-nav a,nav button{padding:8px 0;min-height:40px}nav a:hover,nav button:hover{color:var(--red)}
+nav a,nav button{padding:8px 0;min-height:40px}nav a:hover,nav button:hover{color:var(--blue)}
 h1{font:300 clamp(2.3rem,3.6vw,3.4rem)/1 var(--se);font-variation-settings:'opsz' 72;letter-spacing:-.035em;color:var(--blue)}
 .who{font:400 clamp(1.05rem,1.3vw,1.25rem)/1.45 var(--se);text-wrap:pretty}
 .types{padding:22px var(--g) 18px;display:flex;flex-wrap:wrap;gap:0 .75em;align-items:baseline;font:400 clamp(1.15rem,1.5vw,1.45rem)/1.4 var(--se)}
 .types button{color:var(--mut);transition:color .2s}.types button:hover{color:var(--ink)}.types button:disabled{opacity:.35;cursor:default}
-.types button[aria-pressed=true]{color:var(--red);font-style:italic}
+.types button[aria-pressed=true]{color:var(--ink);font-style:italic;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px}
+.band{background:var(--band);--mut:#3d3a45;margin-bottom:18px}
 .types sup{font:500 .7rem/1 'Hanken Grotesk',sans-serif;margin-left:.2em;vertical-align:super;font-style:normal}
 #still{margin-left:auto;font:500 .9rem/1 'Hanken Grotesk',sans-serif;color:var(--mut);min-height:40px}
 </style></head><body>
 <script src="js/lang.js"></script>
-<header>
+<div class="band"><header>
 <nav><a href="#writing"><span class="es">Escritos</span><span class="en">Writing</span></a><a href="cv.html">CV</a><a href="#about"><span class="es">Acerca</span><span class="en">About</span></a><button class="lang-toggle">ES</button></nav>
 <h1>Sara Arango Franco</h1>
 <p class="who es">Artista e investigadora en Medellín. Mi trabajo trata el conocimiento científico y el poético como una misma actividad practicada bajo distintas restricciones, e investiga la fragmentación social a través de la escritura, el collage, la ilustración y la tecnología.</p>
 <p class="who en">Artist and researcher in Medellín. My work treats scientific and poetic knowledge as the same activity practiced under different constraints, and investigates social fragmentation through writing, collage, illustration, and technology.</p>
 </header>
-<div class="types" id="work" role="group"></div>
+<div class="types" id="work" role="group"></div></div>
 <style>
 #mos{position:relative;margin:0 var(--g)}
 .t{position:absolute;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .t.off{opacity:0;pointer-events:none}
-.pic{position:relative;overflow:hidden;background:#d0d9f6}
+.pic{position:relative;overflow:hidden;background:#eef0f6}
 .pic canvas,.pic video,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:7px 0 0}
 .cap small{display:block;font-size:.8125rem;line-height:1.35;color:var(--mut)}
@@ -47,7 +49,7 @@ h1{font:300 clamp(2.3rem,3.6vw,3.4rem)/1 var(--se);font-variation-settings:'opsz
 .t:not(.w2) .cap p:not(.cr){display:none}.cap p.cr{font-size:.8125rem;line-height:1.35;margin-top:3px;color:var(--mut)}
 .t.w2 .cap p{font-size:1rem}
 .t.w0 .cap strong{font-size:1.02rem}
-.t:hover strong{color:var(--red)}
+.t:hover strong{color:var(--blue)}
 @media(max-width:720px){header{grid-template-columns:minmax(0,1fr);gap:8px}nav{justify-content:flex-start}#still{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -57,7 +59,7 @@ h1{font:300 clamp(2.3rem,3.6vw,3.4rem)/1 var(--se);font-variation-settings:'opsz
 h2{font:300 clamp(2.2rem,5vw,4.2rem)/.95 var(--se);letter-spacing:-.025em;margin-bottom:.6em}
 #writing li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 40px;padding:14px 0;align-items:baseline}
 #writing ul{padding:0;list-style:none}
-#writing b{font:400 clamp(1.25rem,2.2vw,1.85rem)/1.15 var(--se)}#writing a:hover b{color:var(--red)}
+#writing b{font:400 clamp(1.25rem,2.2vw,1.85rem)/1.15 var(--se)}#writing a:hover b{color:var(--blue)}
 #writing li>span{color:var(--mut)}
 #about{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
 #about img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block;min-height:360px}
